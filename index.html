@@ -66,6 +66,7 @@ details.more { flex-basis: 100%; margin: 2px 0 2px 2.2em; }
 details.more > summary { cursor: pointer; color: var(--blue); font-size: 0.95em; font-weight: 600; padding: 10px 0; min-height: 44px; }
 .moreinfo { background: #f7f7f7; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; flex-basis: 100%; margin: 4px 0 4px 0; font-size: .95em; }
 .moreinfo .k { font-weight: 700; color: #222; }
+.moreinfo .plot { margin: 6px 0; }
 .moreinfo a { color: var(--blue); display:inline-block; padding: 6px 0; min-height: 36px; }
 li.hidden, details.year.hidden, details.genre.hidden { display: none; }
 footer { margin-top: 36px; color: var(--muted); font-size: .9em; border-top: 1px solid var(--line); padding-top: 12px; }
@@ -110,7 +111,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: .9em; border-top: 1px
 <footer>IMDb info comes from the IMDb non-commercial datasets. This page carries a saved copy of your titles built in, so they always show even if the data file can&rsquo;t be reached; it also checks the watchlist data file for the newest version, and the every-minute refresh picks new info up on its own &mdash; no new link and nothing to re-approve &mdash; as long as you haven&rsquo;t started answering.</footer>
 
 <script>
-var BUNDLED_DATA = {"generated_at": "2026-12-10T06:03:15.031688", "snapshot": "Dec 10, 2026 at 6:02 AM CST", "sheet": "Amelia and Michael's Watchlist", "counts": {"total": 0, "undecided": 0, "pulled": 0, "with_full_info": 0}, "titles": []};
+var BUNDLED_DATA = {"generated_at": "2026-12-10T00:54:05.981916", "snapshot": "Dec 10, 2026 at 6:02 AM CST", "sheet": "Amelia and Michael's Watchlist", "counts": {"total": 0, "undecided": 0, "pulled": 0, "with_full_info": 0}, "titles": []};
 </script>
 <script>
 var DATA_URL = 'watchlist.json';
@@ -179,6 +180,8 @@ function infoLines(t) {
       lines.push(infoRow('IMDb rating', t.imdbRating + '/10' + (t.imdbVotes ? ' (' + fmtVotes(t.imdbVotes) + ' votes)' : '')));
     }
   }
+  var plot = t.plot || (fi && fi.plot);
+  if (plot) lines.push('<div class="plot"><span class="k">Plot:</span> ' + esc(plot) + '</div>');
   if (t.michaelWatched) {
     var mw = String(t.michaelWatched);
     var mwTxt = /^true$/i.test(mw) ? 'Yes' : (/^false$/i.test(mw) ? 'No' : mw);
