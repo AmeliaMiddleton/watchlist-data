@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Watchlist</title>
+<style>
+:root { color-scheme: light; --blue:#1a5fb4; --blue-dark:#144a8a; --green:#1a7a2e; --ink:#1a1a1a; --muted:#444; --line:#ddd; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 880px; margin: 0 auto; padding: 16px 16px calc(60px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); color: var(--ink); background: #fff; line-height: 1.5; font-size: 16px; }
+h1 { font-size: 1.45em; margin: 4px 0 6px; color: #111; }
+h2 { font-size: 1.25em; margin: 34px 0 6px; color: #111; }
+p.lede { color: var(--muted); margin-top: 0; }
+.refreshbar { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; background:#eef4fb; border:1px solid #c9dcf2; border-radius:10px; padding:10px 12px; margin:12px 0 4px; font-size:.95em; }
+.refreshbar .dot { width:10px; height:10px; border-radius:50%; background:var(--green); flex:none; }
+.refreshbar.paused .dot { background:#b26a00; }
+.refreshbar strong { color:#111; }
+.syncbar { display: none; border: 1px solid #e0c98a; background: #fdf6df; border-radius: 10px; padding: 10px 12px; margin: 8px 0 4px; font-size: .95em; color: #4d3f0a; }
+.syncbar.show { display: block; }
+.syncbar button { margin-top: 8px; }
+.toolbar { position: sticky; top: 0; background: #fff; padding: 10px 0; border-bottom: 1px solid var(--line); margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; z-index: 5; }
+button { font-size: 15px; padding: 10px 16px; border-radius: 8px; border: 1px solid #666; background: #f4f4f4; color: #111; cursor: pointer; min-height: 44px; }
+button:hover { background: #e8e8e8; }
+button.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+button.primary:hover { background: var(--blue-dark); }
+button:disabled { opacity: 0.45; cursor: default; }
+#progress { font-weight: 600; margin-left: auto; color: #111; }
+#copied { color: var(--green); font-size: 13px; display: none; font-weight:600; }
+.searchrow { display:flex; gap:8px; align-items:center; margin: 10px 0 4px; }
+.searchrow label { font-weight:600; }
+.searchrow input { flex:1; min-width:0; font-size:16px; padding:10px 12px; border:1px solid #999; border-radius:8px; min-height:44px; color:#111; background:#fff; }
+#searchCount { color:var(--muted); font-size:.92em; white-space:nowrap; }
+.loadbox { border: 1px solid var(--line); border-radius: 10px; padding: 26px 16px; margin: 20px 0; text-align: center; color: var(--muted); font-size: 1.05em; background: #fff; }
+.loadbox.error { border-color: #d8a7a7; background: #fdf3f3; color: #7a1f1f; }
+.loadbox.error p { margin: 0 0 14px; }
+details.year { border: 1px solid #bbb; border-radius: 10px; margin-bottom: 10px; padding: 0 12px 4px; background: #fff; }
+details.year > summary { cursor: pointer; font-weight: 700; font-size: 1.15em; padding: 14px 0 10px; color: #111; min-height: 44px; }
+details.genre { margin: 6px 0 6px 8px; border-left: 3px solid #ccc; padding-left: 10px; }
+details.genre > summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: #222; min-height: 44px; }
+ol.titles { list-style: none; margin: 6px 0 10px; padding: 0; }
+ol.titles li { padding: 10px 0; border-top: 1px solid #e5e5e5; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+ol.titles li:first-child { border-top: none; }
+.num { font-weight: 700; color: var(--blue); min-width: 2.2em; }
+.title { font-weight: 600; color: #111; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: 0.92em; }
+.imdb { color: #555; font-size: 0.85em; font-family: ui-monospace, monospace; }
+.choices { margin-left: auto; }
+.choices label { font-size: 0.95em; margin-left: 12px; cursor: pointer; color: #111; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 2px; }
+.choices input { accent-color: var(--blue); width: 20px; height: 20px; flex:none; }
+.addnote { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0; }
+.addnote label { font-size: 0.92em; color: #333; font-weight: 600; }
+.addnote input[type=text] { flex: 1; min-width: 180px; font-size: 15px; padding: 8px 10px; border: 1px solid #999; border-radius: 8px; color: #111; background: #fff; min-height: 44px; }
+.rate { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0; }
+.rate[hidden] { display: none; }
+.rate label { font-size: 0.92em; color: #333; font-weight: 600; }
+.rate select { flex: 1; min-width: 180px; font-size: 15px; padding: 8px 10px; border: 1px solid #999; border-radius: 8px; color: #111; background: #fff; min-height: 44px; }
+.updaterow { flex-basis: 100%; margin: 4px 0 2px; }
+button.update:disabled { opacity: 0.45; cursor: default; }
+button.update.done { background: var(--green); color: #fff; border-color: var(--green); }
+ol.titles li.confirmed { background: #f0f7f0; }
+.fulltag { flex-basis: 100%; font-size: 0.9em; color: var(--green); font-weight: 600; }
+details.more { flex-basis: 100%; margin: 2px 0 2px 2.2em; }
+details.more > summary { cursor: pointer; color: var(--blue); font-size: 0.95em; font-weight: 600; padding: 10px 0; min-height: 44px; }
+.moreinfo { background: #f7f7f7; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; flex-basis: 100%; margin: 4px 0 4px 0; font-size: .95em; }
+.moreinfo .k { font-weight: 700; color: #222; }
+.moreinfo a { color: var(--blue); display:inline-block; padding: 6px 0; min-height: 36px; }
+li.hidden, details.year.hidden, details.genre.hidden { display: none; }
+footer { margin-top: 36px; color: var(--muted); font-size: .9em; border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 560px) {
+  .choices { margin-left: 2.2em; }
+  #progress { margin-left: 0; width: 100%; }
+  details.more { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<h1>Amelia &amp; Michael&rsquo;s Watchlist</h1>
+<p class="lede">These are the titles from the <strong>Merged</strong> tab of &ldquo;<span id="sheetName">Amelia and Michael&rsquo;s Watchlist</span>&rdquo; where your &ldquo;Amelia watched&rdquo; answer was still blank, plus the ones you already marked Haven&rsquo;t watched with their full IMDb info pulled. Snapshot taken <strong id="snapVal">&hellip;</strong> (<span id="totalVal">&hellip;</span> titles on this page).</p>
+<p class="lede">Tap <strong>More info</strong> on a title to see its director, runtime, IMDb rating, and notes. Pick <strong>Watched</strong> and a rating dropdown appears; pick <strong>Haven&rsquo;t watched</strong> and Tim will pull that title&rsquo;s full IMDb info when you send the JSON back. Nothing counts until you tap the <strong>Update</strong> button on that title &mdash; a stray tap can&rsquo;t change anything by accident. When you&rsquo;re done, tap <strong>Export JSON</strong> (or <strong>Copy JSON</strong>) and send it back to Tim.</p>
+
+<div class="refreshbar" id="refreshBar" role="status">
+  <span class="dot" aria-hidden="true"></span>
+  <span id="refreshText"><strong>Auto-refresh is on.</strong> This page reloads itself every minute to pick up new info &mdash; next refresh in <strong id="countdown">60</strong>s.</span>
+</div>
+
+<div class="syncbar" id="syncBar" role="status"></div>
+
+<div class="toolbar">
+  <button class="primary" id="exportBtn" type="button" disabled>Export JSON</button>
+  <button id="copyBtn" type="button" disabled>Copy JSON</button>
+  <button id="expandBtn" type="button" disabled>Expand all</button>
+  <button id="collapseBtn" type="button" disabled>Collapse all</button>
+  <span id="progress">Loading&hellip;</span>
+  <span id="copied">Copied!</span>
+</div>
+
+<div class="searchrow">
+  <label for="search">Find a title:</label>
+  <input type="search" id="search" placeholder="Type part of a title or an IMDb number&hellip;" autocomplete="off" disabled>
+  <span id="searchCount"></span>
+</div>
+
+<div id="content">
+  <div class="loadbox" id="loadBox" role="status">Loading your watchlist&hellip;</div>
+</div>
+
+<footer>IMDb info comes from the IMDb non-commercial datasets. This page carries a saved copy of your titles built in, so they always show even if the data file can&rsquo;t be reached; it also checks the watchlist data file for the newest version, and the every-minute refresh picks new info up on its own &mdash; no new link and nothing to re-approve &mdash; as long as you haven&rsquo;t started answering.</footer>
+
+<script>
+var BUNDLED_DATA = {"generated_at": "2026-12-10T06:03:15.031688", "snapshot": "Dec 10, 2026 at 6:02 AM CST", "sheet": "Amelia and Michael's Watchlist", "counts": {"total": 0, "undecided": 0, "pulled": 0, "with_full_info": 0}, "titles": []};
+</script>
+<script>
+var DATA_URL = 'watchlist.json';
+var DATA = [];
+var TOTAL = 0;
+var confirmed = {};
+var touched = false;
+var secondsLeft = 60;
+var loaded = false;
+var usingBundled = false;
+var remoteLoaded = false;
+var fetching = false;
+var lastError = '';
+var lastAttempt = null;
+var RATE_OPTS = ['Love it', 'Like it', "It's okay", "Didn't like it", 'Hate it'];
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+}
+function fmtRuntime(mins) {
+  if (mins == null || mins === '') return null;
+  var m = parseInt(mins, 10);
+  if (isNaN(m)) return null;
+  if (m >= 60) return (m % 60) ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : Math.floor(m / 60) + 'h';
+  return m + 'm';
+}
+function fmtVotes(v) {
+  var n = parseInt(v, 10);
+  return isNaN(n) ? String(v) : n.toLocaleString('en-US');
+}
+function firstGenre(g) {
+  var fg = String(g || '').split(',')[0].replace(/^\s+|\s+$/g, '');
+  return fg || 'No genre';
+}
+function typeLabel(ft) {
+  var map = {'tvSeries': 'Show', 'movie': 'Movie', 'tvMiniSeries': 'Mini-series', 'tvSpecial': 'TV special', 'tvShort': 'TV short', 'videoGame': 'Video game', 'short': 'Short'};
+  return map[ft] || ft;
+}
+function infoRow(k, v) { return '<div><span class="k">' + esc(k) + ':</span> ' + esc(v) + '</div>'; }
+
+function infoLines(t) {
+  var lines = [];
+  var fi = t.fullInfo;
+  if (fi) {
+    if (fi.year) lines.push(infoRow('Year', fi.year));
+    if (fi.type) lines.push(infoRow('Type', typeLabel(fi.type)));
+    if (fi.genres) lines.push(infoRow('Genres', String(fi.genres).replace(/,/g, ', ')));
+    if (fi.directors && fi.directors.length) lines.push(infoRow('Director', fi.directors.join(', ')));
+    if (fi.writers && fi.writers.length) lines.push(infoRow('Writers', fi.writers.join(', ')));
+    if (fi.cast && fi.cast.length) {
+      var castTxt = fi.cast.map(function(c) { return c.name + (c.character ? ' as ' + c.character : ''); }).join('; ');
+      lines.push(infoRow('Starring', castTxt));
+    }
+    var rt = fmtRuntime(fi.runtime_minutes != null ? fi.runtime_minutes : t.runtimeMinutes);
+    if (rt) lines.push(infoRow('Runtime', rt));
+    var rating = (fi.rating != null && fi.rating !== '') ? fi.rating : t.imdbRating;
+    var votes = (fi.rating != null && fi.rating !== '') ? fi.votes : t.imdbVotes;
+    if (rating != null && rating !== '') {
+      lines.push(infoRow('IMDb rating', rating + '/10' + (votes ? ' (' + fmtVotes(votes) + ' votes)' : '')));
+    }
+  } else {
+    if (t.director) lines.push(infoRow('Director', t.director));
+    var rt2 = fmtRuntime(t.runtimeMinutes);
+    if (rt2) lines.push(infoRow('Runtime', rt2));
+    if (t.imdbRating != null && t.imdbRating !== '') {
+      lines.push(infoRow('IMDb rating', t.imdbRating + '/10' + (t.imdbVotes ? ' (' + fmtVotes(t.imdbVotes) + ' votes)' : '')));
+    }
+  }
+  if (t.michaelWatched) {
+    var mw = String(t.michaelWatched);
+    var mwTxt = /^true$/i.test(mw) ? 'Yes' : (/^false$/i.test(mw) ? 'No' : mw);
+    lines.push(infoRow('Michael watched', mwTxt));
+  }
+  if (t.michaelRating) lines.push(infoRow("Michael's rating", t.michaelRating));
+  if (t.myRating) lines.push(infoRow('My rating', t.myRating));
+  var fam = t.familyRatings || {};
+  var famParts = [];
+  Object.keys(fam).forEach(function(k) { if (fam[k]) famParts.push(k + ': ' + fam[k]); });
+  if (famParts.length) lines.push(infoRow('Family ratings', famParts.join('; ')));
+  if (t.watchTogether) lines.push(infoRow('Watch together', 'Yes'));
+  if (t.service) lines.push(infoRow('Service', t.service));
+  if (t.notes) lines.push(infoRow('Notes', t.notes));
+  if (t.imdbId) lines.push('<div><a href="https://www.imdb.com/title/' + esc(t.imdbId) + '/" target="_blank" rel="noopener">View on IMDb</a></div>');
+  if (!lines.length) lines.push('<div>No extra info available for this title.</div>');
+  return lines.join('');
+}
+
+function titleLi(t, infoOpen) {
+  var n = t.n;
+  var h = '';
+  h += '<li data-search="' + esc((t.title + ' ' + (t.imdbId || '')).toLowerCase()) + '">';
+  h += '<span class="num">' + n + '.</span>';
+  h += '<span class="title">' + esc(t.title) + '</span>';
+  h += '<span class="meta">' + esc(t.year == null ? '' : t.year) + ' &middot; ' + esc(t.type) + ' &middot; ' + esc(t.genre) + '</span>';
+  h += '<span class="imdb">' + esc(t.imdbId) + '</span>';
+  h += '<span class="choices"><label><input type="radio" name="q' + n + '" value="watched" data-n="' + n + '"> Watched</label>' +
+       '<label><input type="radio" name="q' + n + '" value="not" data-n="' + n + '"> Haven\'t watched</label></span>';
+  h += '<div class="addnote"><label for="note' + n + '">Add a note:</label>' +
+       '<input type="text" id="note' + n + '" data-note="' + n + '" placeholder="Type a note to add to this title&hellip;"></div>';
+  if (t.fullInfo) {
+    var pulledAt = t.fullInfo.pulled_at || '';
+    h += '<div class="fulltag">Full IMDb info pulled' + (pulledAt ? ' ' + esc(pulledAt) : '') + '</div>';
+  }
+  var opts = '<option value="">Choose a rating&hellip;</option>' + RATE_OPTS.map(function(o) {
+    return '<option value="' + esc(o) + '"' + (o === t.myRating ? ' selected' : '') + '>' + esc(o) + '</option>';
+  }).join('');
+  h += '<div class="rate" id="rate' + n + '" hidden><label for="rating' + n + '">Rate it:</label>' +
+       '<select id="rating' + n + '" data-rating="' + n + '">' + opts + '</select></div>';
+  h += '<div class="updaterow"><button type="button" class="update" data-update="' + n + '" disabled>Update</button></div>';
+  if (infoOpen) {
+    h += '<div class="moreinfo">' + infoLines(t) + '</div></li>';
+  } else {
+    h += '<details class="more"><summary>More info</summary><div class="moreinfo">' + infoLines(t) + '</div></details></li>';
+  }
+  return h;
+}
+
+function groupTitles(items) {
+  var sorted = items.slice().sort(function(a, b) {
+    var ya = (a.year != null) ? -a.year : 1e9;
+    var yb = (b.year != null) ? -b.year : 1e9;
+    if (ya !== yb) return ya - yb;
+    var ga = firstGenre(a.genre).toLowerCase();
+    var gb = firstGenre(b.genre).toLowerCase();
+    return ga < gb ? -1 : (ga > gb ? 1 : 0);
+  });
+  var years = [];
+  var yearMap = {};
+  sorted.forEach(function(t) {
+    var ylab = (t.year != null && String(t.year).replace(/\s/g, '') !== '') ? String(t.year) : 'No year listed';
+    var glab = firstGenre(t.genre);
+    var y = yearMap[ylab];
+    if (!y) { y = { label: ylab, genres: [], genreMap: {} }; yearMap[ylab] = y; years.push(y); }
+    var g = y.genreMap[glab];
+    if (!g) { g = { label: glab, titles: [] }; y.genreMap[glab] = g; y.genres.push(g); }
+    g.titles.push(t);
+  });
+  return years;
+}
+
+function groupsHTML(items, infoOpen) {
+  var h = '';
+  groupTitles(items).forEach(function(y) {
+    var totalY = 0;
+    y.genres.forEach(function(g) { totalY += g.titles.length; });
+    h += '<details class="year"><summary>' + esc(y.label) + ' &mdash; ' + totalY + ' title' + (totalY !== 1 ? 's' : '') + '</summary>';
+    y.genres.forEach(function(g) {
+      h += '<details class="genre"><summary>' + esc(g.label) + ' &mdash; ' + g.titles.length + '</summary><ol class="titles">';
+      g.titles.forEach(function(t) { h += titleLi(t, infoOpen); });
+      h += '</ol></details>';
+    });
+    h += '</details>';
+  });
+  return h;
+}
+
+function updateProgress() {
+  var done = Object.keys(confirmed).length;
+  document.getElementById('progress').textContent = 'Confirmed ' + done + ' of ' + TOTAL;
+}
+function setPaused() {
+  if (!touched) return;
+  var bar = document.getElementById('refreshBar');
+  bar.classList.add('paused');
+  document.getElementById('refreshText').innerHTML = '<strong>Auto-refresh is paused.</strong> You&rsquo;ve started answering, so this page won&rsquo;t reload and lose your work. Export the JSON when you&rsquo;re done.';
+}
+function markDirty(n) {
+  var btn = document.querySelector('button[data-update="' + n + '"]');
+  if (!btn) return;
+  var li = btn.closest('li');
+  delete confirmed[String(n)];
+  btn.disabled = false;
+  btn.textContent = 'Update';
+  btn.classList.remove('done');
+  if (li) li.classList.remove('confirmed');
+  updateProgress();
+}
+
+function wireTitles() {
+  document.querySelectorAll('input[type=radio][data-n]').forEach(function(r) {
+    r.addEventListener('change', function() {
+      touched = true; setPaused();
+      var n = r.dataset.n;
+      var rateRow = document.getElementById('rate' + n);
+      if (rateRow) rateRow.hidden = (r.value !== 'watched');
+      markDirty(n);
+    });
+  });
+  document.querySelectorAll('select[data-rating]').forEach(function(s) {
+    s.addEventListener('change', function() { touched = true; setPaused(); markDirty(s.dataset.rating); });
+  });
+  document.querySelectorAll('input[data-note]').forEach(function(el) {
+    el.addEventListener('input', function() { touched = true; setPaused(); });
+  });
+  document.querySelectorAll('button[data-update]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var n = btn.dataset.update;
+      var checked = document.querySelector('input[type=radio][data-n="' + n + '"]:checked');
+      if (!checked) { return; }
+      var ratingEl = document.querySelector('select[data-rating="' + n + '"]');
+      confirmed[String(n)] = {
+        watched: (checked.value === 'watched'),
+        rating: (checked.value === 'watched' && ratingEl) ? ratingEl.value : ''
+      };
+      btn.disabled = true;
+      btn.textContent = 'Updated \u2713';
+      btn.classList.add('done');
+      btn.closest('li').classList.add('confirmed');
+      updateProgress();
+    });
+  });
+}
+
+function applySearch() {
+  var searchEl = document.getElementById('search');
+  var searchCount = document.getElementById('searchCount');
+  var q = searchEl.value.trim().toLowerCase();
+  var shown = 0;
+  document.querySelectorAll('ol.titles li').forEach(function(li) {
+    var hit = !q || (li.getAttribute('data-search') || '').indexOf(q) !== -1 || li.textContent.toLowerCase().indexOf(q) !== -1;
+    li.classList.toggle('hidden', !hit);
+    if (hit) shown++;
+  });
+  document.querySelectorAll('details.genre').forEach(function(g) {
+    var any = !!g.querySelector('li:not(.hidden)');
+    g.classList.toggle('hidden', !!q && !any);
+    if (q && any) g.open = true;
+  });
+  document.querySelectorAll('details.year').forEach(function(y) {
+    var any = !!y.querySelector('li:not(.hidden)');
+    y.classList.toggle('hidden', !!q && !any);
+    if (q && any) y.open = true;
+  });
+  searchCount.textContent = q ? (shown + ' of ' + TOTAL + ' shown') : '';
+}
+
+function render(d) {
+  DATA = d.titles || [];
+  TOTAL = DATA.length;
+  if (d.sheet) document.getElementById('sheetName').textContent = d.sheet;
+  if (d.snapshot) document.getElementById('snapVal').textContent = d.snapshot;
+  document.getElementById('totalVal').textContent = String(TOTAL);
+  var undecided = DATA.filter(function(t) { return t.section !== 'pulled'; });
+  var pulled = DATA.filter(function(t) { return t.section === 'pulled'; });
+  var h = '';
+  if (undecided.length) {
+    h += '<h2>Still to decide &mdash; ' + undecided.length + ' title' + (undecided.length !== 1 ? 's' : '') + '</h2>';
+    h += '<p class="lede">You haven&rsquo;t said yet whether you&rsquo;ve watched these.</p>';
+    h += groupsHTML(undecided, false);
+  }
+  if (pulled.length) {
+    h += '<h2>Haven&rsquo;t watched yet &mdash; full IMDb info pulled</h2>';
+    h += '<p class="lede">These <strong>' + pulled.length + ' titles</strong> are the ones you marked <strong>Haven&rsquo;t watched</strong>. Everything from each title&rsquo;s IMDb info file is shown right on the title &mdash; year, type, genres, directors, writers, cast, runtime, and rating. You can still change your mind: pick <strong>Watched</strong>, choose a rating, and tap <strong>Update</strong>.</p>';
+    h += groupsHTML(pulled, true);
+  }
+  document.getElementById('content').innerHTML = h;
+  ['exportBtn', 'copyBtn', 'expandBtn', 'collapseBtn', 'search'].forEach(function(id) {
+    document.getElementById(id).disabled = false;
+  });
+  wireTitles();
+  updateProgress();
+  if (document.getElementById('search').value.trim()) applySearch();
+}
+
+function fmtTime(d) {
+  return d ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : '';
+}
+
+function hideSyncBar() {
+  document.getElementById('syncBar').classList.remove('show');
+}
+
+function showSyncBar() {
+  var bar = document.getElementById('syncBar');
+  bar.innerHTML = '<strong>You&rsquo;re seeing the copy of your list saved in this page.</strong> ' +
+    'The newest data file didn&rsquo;t come through' +
+    (lastAttempt ? ' &mdash; last try at ' + esc(fmtTime(lastAttempt)) : '') +
+    (lastError ? ' (' + esc(lastError) + ')' : '') +
+    '. The titles below are fine to use, and the page keeps retrying on its own every minute.' +
+    '<br><button type="button" id="syncRetry">Try again</button> <span id="syncStatus"></span>';
+  bar.classList.add('show');
+  wireRetryBtn(document.getElementById('syncRetry'), document.getElementById('syncStatus'), showSyncBar);
+}
+
+function wireRetryBtn(btn, statusEl, refreshUI) {
+  if (!btn) return;
+  btn.addEventListener('click', function() {
+    var prevWhen = fmtTime(lastAttempt);
+    var prevErr = lastError;
+    btn.disabled = true;
+    btn.textContent = 'Retrying\u2026';
+    if (statusEl) {
+      statusEl.textContent = 'Trying again now.' + (prevWhen ? ' Last try was at ' + prevWhen + (prevErr ? ' \u2014 ' + prevErr : '') + '.' : '');
+    }
+    loadData({ onFail: function() { if (refreshUI) refreshUI(); } });
+  });
+}
+
+function showError() {
+  document.getElementById('content').innerHTML =
+    '<div class="loadbox error" role="alert"><p><strong>Couldn&rsquo;t load the watchlist data.</strong><br>' +
+    'The data file didn&rsquo;t come through &mdash; check your connection and try again.</p>' +
+    (lastAttempt ? '<p>Last try at ' + esc(fmtTime(lastAttempt)) + (lastError ? ' &mdash; ' + esc(lastError) : '') + '.</p>' : '') +
+    '<button type="button" id="retryBtn">Try again</button> <span id="retryStatus"></span></div>';
+  wireRetryBtn(document.getElementById('retryBtn'), document.getElementById('retryStatus'), showError);
+}
+
+function loadData(opts) {
+  opts = opts || {};
+  if (fetching) { if (opts.onFail) opts.onFail(new Error('Already checking')); return; }
+  fetching = true;
+  lastAttempt = new Date();
+  fetch(DATA_URL + '?v=' + Date.now(), { cache: 'no-store' })
+    .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(d) {
+      fetching = false;
+      if (!d || !Array.isArray(d.titles)) throw new Error('Bad data');
+      remoteLoaded = true;
+      loaded = true;
+      lastError = '';
+      secondsLeft = 60;
+      var cd = document.getElementById('countdown');
+      if (cd) cd.textContent = '60';
+      hideSyncBar();
+      // Swap in the newest data only while nothing has been answered yet;
+      // re-rendering after that would wipe work that isn't exported.
+      if (!touched && Object.keys(confirmed).length === 0) {
+        usingBundled = false;
+        render(d);
+      }
+      if (opts.onSuccess) opts.onSuccess(d);
+    })
+    .catch(function(err) {
+      fetching = false;
+      lastError = (err && err.message) ? err.message : 'Network error';
+      secondsLeft = 60;
+      if (opts.onFail) { opts.onFail(err); return; }
+      if (!loaded) { showError(); }
+      else if (usingBundled) { showSyncBar(); }
+    });
+}
+
+function buildExport() {
+  return DATA.map(function(d) {
+    var noteEl = document.querySelector('input[data-note="' + d.n + '"]');
+    var c = confirmed[String(d.n)];
+    return {
+      number: d.n,
+      imdbId: d.imdbId || null,
+      title: d.title,
+      year: d.year,
+      type: d.type,
+      genre: d.genre,
+      sheetRow: d.sheetRow,
+      watched: c ? c.watched : null,
+      rating: c ? c.rating : '',
+      addNote: noteEl ? noteEl.value.trim() : '',
+      hasFullInfo: d.hasFullInfo
+    };
+  });
+}
+function jsonText() { return JSON.stringify(buildExport(), null, 2); }
+document.getElementById('exportBtn').addEventListener('click', function() {
+  const blob = new Blob([jsonText()], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'unwatched-answers.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+});
+document.getElementById('copyBtn').addEventListener('click', function() {
+  const text = jsonText();
+  function showCopied() {
+    const el = document.getElementById('copied');
+    el.style.display = 'inline';
+    setTimeout(function(){ el.style.display = 'none'; }, 2000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showCopied, function(){ fallbackCopy(text); showCopied(); });
+  } else { fallbackCopy(text); showCopied(); }
+});
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  ta.remove();
+}
+document.getElementById('expandBtn').addEventListener('click', function() {
+  document.querySelectorAll('details.year, details.genre, details.more').forEach(function(d){ d.open = true; });
+});
+document.getElementById('collapseBtn').addEventListener('click', function() {
+  document.querySelectorAll('details.year, details.genre, details.more').forEach(function(d){ d.open = false; });
+});
+document.getElementById('search').addEventListener('input', applySearch);
+
+// Refresh every minute, but only while nothing has been touched:
+// re-fetching would wipe confirmed answers not yet exported, and any
+// picked-but-unconfirmed choice or typed note. The countdown also runs
+// while the newest data hasn't loaded yet, so a failed first check
+// retries on its own instead of sitting on the error.
+setInterval(function() {
+  if (touched || Object.keys(confirmed).length > 0) return;
+  secondsLeft -= 1;
+  if (secondsLeft <= 0) {
+    secondsLeft = 60;
+    var cd0 = document.getElementById('countdown');
+    if (cd0) cd0.textContent = '60';
+    loadData();
+    return;
+  }
+  var cd = document.getElementById('countdown');
+  if (cd) cd.textContent = String(secondsLeft);
+}, 1000);
+
+// Show the copy of the data saved in this page right away, so the titles
+// are always there even when the data file can't be reached. Then check
+// GitHub for the newest version in the background; loadData swaps it in
+// only if it actually loads.
+if (typeof BUNDLED_DATA !== 'undefined' && BUNDLED_DATA && Array.isArray(BUNDLED_DATA.titles)) {
+  usingBundled = true;
+  loaded = true;
+  render(BUNDLED_DATA);
+}
+loadData();
+</script>
+</body>
+</html>
