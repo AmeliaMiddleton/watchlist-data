@@ -1,315 +1,16 @@
 {
- "generated_at": "2026-12-09T23:18:38.191472",
- "snapshot": "Dec 9, 2026 at 11:15 PM CST",
+ "generated_at": "2026-12-09T23:38:24.964285",
+ "snapshot": "Dec 9, 2026 at 11:27 PM CST",
  "sheet": "Amelia and Michael's Watchlist",
  "counts": {
   "total": 270,
-  "undecided": 13,
-  "pulled": 257,
-  "with_full_info": 257
+  "undecided": 0,
+  "pulled": 270,
+  "with_full_info": 270
  },
  "titles": [
   {
    "n": 1,
-   "section": "undecided",
-   "imdbId": "tt0089360",
-   "title": "Jagged Edge",
-   "year": 1985,
-   "type": "Movie",
-   "genre": "Drama, Mystery, Thriller",
-   "sheetRow": 194,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "Richard Marquand",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Jeff Bridges filmography",
-   "runtimeMinutes": 108,
-   "imdbRating": "6.5",
-   "imdbVotes": "19081",
-   "fullInfo": null
-  },
-  {
-   "n": 2,
-   "section": "undecided",
-   "imdbId": "tt0083739",
-   "title": "Class of 1984",
-   "year": 1982,
-   "type": "Movie",
-   "genre": "Action, Crime, Drama",
-   "sheetRow": 111,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "Mark L. Lester",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Michael J. Fox filmography",
-   "runtimeMinutes": 98,
-   "imdbRating": "6.5",
-   "imdbVotes": "15166",
-   "fullInfo": null
-  },
-  {
-   "n": 3,
-   "section": "undecided",
-   "imdbId": "tt0066181",
-   "title": "On a Clear Day You Can See Forever",
-   "year": 1970,
-   "type": "Movie",
-   "genre": "Comedy, Drama, Fantasy",
-   "sheetRow": 152,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "Vincente Minnelli",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Barbra Streisand filmography",
-   "runtimeMinutes": 129,
-   "imdbRating": "6.4",
-   "imdbVotes": "4736",
-   "fullInfo": null
-  },
-  {
-   "n": 4,
-   "section": "undecided",
-   "imdbId": "tt0066195",
-   "title": "The Owl and the Pussycat",
-   "year": 1970,
-   "type": "Movie",
-   "genre": "Comedy, Romance",
-   "sheetRow": 153,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "Herbert Ross",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Barbra Streisand filmography",
-   "runtimeMinutes": 95,
-   "imdbRating": "6.4",
-   "imdbVotes": "4813",
-   "fullInfo": null
-  },
-  {
-   "n": 5,
-   "section": "undecided",
-   "imdbId": "tt0065810",
-   "title": "Halls of Anger",
-   "year": 1970,
-   "type": "Movie",
-   "genre": "Drama",
-   "sheetRow": 169,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "Paul Bogart",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Jeff Bridges filmography",
-   "runtimeMinutes": 96,
-   "imdbRating": "6.0",
-   "imdbVotes": "495",
-   "fullInfo": null
-  },
-  {
-   "n": 6,
-   "section": "undecided",
-   "imdbId": "tt10782330",
-   "title": "First Annual Entertainer of the Year Awards",
-   "year": 1970,
-   "type": "Show",
-   "genre": "Music",
-   "sheetRow": 151,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "John Moffitt",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Barbra Streisand filmography",
-   "runtimeMinutes": null,
-   "imdbRating": null,
-   "imdbVotes": null,
-   "fullInfo": null
-  },
-  {
-   "n": 7,
-   "section": "undecided",
-   "imdbId": "tt0064418",
-   "title": "Hello, Dolly!",
-   "year": 1969,
-   "type": "Movie",
-   "genre": "Adventure, Comedy, Musical",
-   "sheetRow": 150,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "Gene Kelly",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Barbra Streisand filmography",
-   "runtimeMinutes": 146,
-   "imdbRating": "7.1",
-   "imdbVotes": "18962",
-   "fullInfo": null
-  },
-  {
-   "n": 8,
-   "section": "undecided",
-   "imdbId": "tt0062994",
-   "title": "Funny Girl",
-   "year": 1968,
-   "type": "Movie",
-   "genre": "Biography, Comedy, Drama",
-   "sheetRow": 149,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "William Wyler",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Barbra Streisand filmography",
-   "runtimeMinutes": 151,
-   "imdbRating": "7.4",
-   "imdbVotes": "27926",
-   "fullInfo": null
-  },
-  {
-   "n": 9,
-   "section": "undecided",
-   "imdbId": "tt32338814",
-   "title": "Grendel",
-   "year": null,
-   "type": "Movie",
-   "genre": "Action, Fantasy",
-   "sheetRow": 251,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "Robert D. Krzykowski",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Jeff Bridges filmography",
-   "runtimeMinutes": null,
-   "imdbRating": null,
-   "imdbVotes": null,
-   "fullInfo": null
-  },
-  {
-   "n": 10,
-   "section": "undecided",
-   "imdbId": "tt39305249",
-   "title": "Carnival at the End of Days",
-   "year": null,
-   "type": "Movie",
-   "genre": "Adventure",
-   "sheetRow": 250,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "Terry Gilliam",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Jeff Bridges filmography",
-   "runtimeMinutes": null,
-   "imdbRating": null,
-   "imdbVotes": null,
-   "fullInfo": null
-  },
-  {
-   "n": 11,
-   "section": "undecided",
-   "imdbId": "tt39798014",
-   "title": "Dragoons",
-   "year": null,
-   "type": "Movie",
-   "genre": "Animation, Fantasy",
-   "sheetRow": 148,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "Shea Wageman",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Michael J. Fox filmography",
-   "runtimeMinutes": null,
-   "imdbRating": null,
-   "imdbVotes": null,
-   "fullInfo": null
-  },
-  {
-   "n": 12,
-   "section": "undecided",
-   "imdbId": "tt0951324",
-   "title": "The Emperor's Children",
-   "year": null,
-   "type": "Movie",
-   "genre": "Comedy",
-   "sheetRow": 253,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "Lake Bell",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Jeff Bridges filmography",
-   "runtimeMinutes": null,
-   "imdbRating": null,
-   "imdbVotes": null,
-   "fullInfo": null
-  },
-  {
-   "n": 13,
-   "section": "undecided",
-   "imdbId": "tt5491854",
-   "title": "Shadow Country",
-   "year": null,
-   "type": "Movie",
-   "genre": "Drama, Western",
-   "sheetRow": 252,
-   "hasFullInfo": false,
-   "myRating": "",
-   "director": "",
-   "michaelWatched": "",
-   "michaelRating": "",
-   "familyRatings": {},
-   "watchTogether": false,
-   "service": "",
-   "notes": "Jeff Bridges filmography",
-   "runtimeMinutes": null,
-   "imdbRating": null,
-   "imdbVotes": null,
-   "fullInfo": null
-  },
-  {
-   "n": 14,
    "section": "pulled",
    "imdbId": "tt0113735",
    "title": "The Magic 7",
@@ -384,7 +85,7 @@
    }
   },
   {
-   "n": 15,
+   "n": 2,
    "section": "pulled",
    "imdbId": "tt32890033",
    "title": "Minions & Monsters",
@@ -468,7 +169,7 @@
    }
   },
   {
-   "n": 16,
+   "n": 3,
    "section": "pulled",
    "imdbId": "tt41602864",
    "title": "In the Company of Wolves: An American Journey",
@@ -515,7 +216,7 @@
    }
   },
   {
-   "n": 17,
+   "n": 4,
    "section": "pulled",
    "imdbId": "tt6604188",
    "title": "Tron: Ares",
@@ -600,7 +301,7 @@
    }
   },
   {
-   "n": 18,
+   "n": 5,
    "section": "pulled",
    "imdbId": "tt36120770",
    "title": "A Tooth Fairy Tale",
@@ -684,7 +385,7 @@
    }
   },
   {
-   "n": 19,
+   "n": 6,
    "section": "pulled",
    "imdbId": "tt5645432",
    "title": "The Old Man",
@@ -780,7 +481,7 @@
    }
   },
   {
-   "n": 20,
+   "n": 7,
    "section": "pulled",
    "imdbId": "tt9848626",
    "title": "Hotel Transylvania 4: Transformania",
@@ -866,7 +567,7 @@
    }
   },
   {
-   "n": 21,
+   "n": 8,
    "section": "pulled",
    "imdbId": "tt21053478",
    "title": "Travelin' Band: Creedence Clearwater Revival at the Royal Albert Hall",
@@ -912,7 +613,7 @@
    }
   },
   {
-   "n": 22,
+   "n": 9,
    "section": "pulled",
    "imdbId": "tt9023894",
    "title": "Final Frequency",
@@ -995,7 +696,7 @@
    }
   },
   {
-   "n": 23,
+   "n": 10,
    "section": "pulled",
    "imdbId": "tt14850192",
    "title": "Christmas with a Prince: The Royal Baby",
@@ -1078,7 +779,7 @@
    }
   },
   {
-   "n": 24,
+   "n": 11,
    "section": "pulled",
    "imdbId": "tt14147982",
    "title": "The Magic",
@@ -1160,7 +861,7 @@
    }
   },
   {
-   "n": 25,
+   "n": 12,
    "section": "pulled",
    "imdbId": "tt9686380",
    "title": "Indebted",
@@ -1256,7 +957,7 @@
    }
   },
   {
-   "n": 26,
+   "n": 13,
    "section": "pulled",
    "imdbId": "tt13147656",
    "title": "The Christmas Setup",
@@ -1338,7 +1039,7 @@
    }
   },
   {
-   "n": 27,
+   "n": 14,
    "section": "pulled",
    "imdbId": "tt8743064",
    "title": "See You Yesterday",
@@ -1421,7 +1122,7 @@
    }
   },
   {
-   "n": 28,
+   "n": 15,
    "section": "pulled",
    "imdbId": "tt7187768",
    "title": "After Class",
@@ -1503,7 +1204,7 @@
    }
   },
   {
-   "n": 29,
+   "n": 16,
    "section": "pulled",
    "imdbId": "tt7203052",
    "title": "The Creatress",
@@ -1585,7 +1286,7 @@
    }
   },
   {
-   "n": 30,
+   "n": 17,
    "section": "pulled",
    "imdbId": "tt10481792",
    "title": "Christmas with a Prince: Becoming Royal",
@@ -1667,7 +1368,7 @@
    }
   },
   {
-   "n": 31,
+   "n": 18,
    "section": "pulled",
    "imdbId": "tt9812962",
    "title": "Harry & Meghan: Becoming Royal",
@@ -1749,7 +1450,7 @@
    }
   },
   {
-   "n": 32,
+   "n": 19,
    "section": "pulled",
    "imdbId": "tt6504538",
    "title": "Danger One",
@@ -1831,7 +1532,7 @@
    }
   },
   {
-   "n": 33,
+   "n": 20,
    "section": "pulled",
    "imdbId": "tt5220122",
    "title": "Hotel Transylvania 3: Summer Vacation",
@@ -1914,7 +1615,7 @@
    }
   },
   {
-   "n": 34,
+   "n": 21,
    "section": "pulled",
    "imdbId": "tt8667202",
    "title": "Christmas with a Prince",
@@ -1997,7 +1698,7 @@
    }
   },
   {
-   "n": 35,
+   "n": 22,
    "section": "pulled",
    "imdbId": "tt6628394",
    "title": "Bad Times at the El Royale",
@@ -2079,7 +1780,7 @@
    }
   },
   {
-   "n": 36,
+   "n": 23,
    "section": "pulled",
    "imdbId": "tt3829920",
    "title": "Only the Brave",
@@ -2163,7 +1864,7 @@
    }
   },
   {
-   "n": 37,
+   "n": 24,
    "section": "pulled",
    "imdbId": "tt3705822",
    "title": "Moontrap: Target Earth",
@@ -2246,7 +1947,7 @@
    }
   },
   {
-   "n": 38,
+   "n": 25,
    "section": "pulled",
    "imdbId": "tt7692814",
    "title": "My Christmas Prince",
@@ -2330,7 +2031,7 @@
    }
   },
   {
-   "n": 39,
+   "n": 26,
    "section": "pulled",
    "imdbId": "tt0460890",
    "title": "The Only Living Boy in New York",
@@ -2412,7 +2113,7 @@
    }
   },
   {
-   "n": 40,
+   "n": 27,
    "section": "pulled",
    "imdbId": "tt2582782",
    "title": "Hell or High Water",
@@ -2494,7 +2195,7 @@
    }
   },
   {
-   "n": 41,
+   "n": 28,
    "section": "pulled",
    "imdbId": "tt3823672",
    "title": "A.R.C.H.I.E.",
@@ -2576,7 +2277,7 @@
    }
   },
   {
-   "n": 42,
+   "n": 29,
    "section": "pulled",
    "imdbId": "tt1754656",
    "title": "The Little Prince",
@@ -2660,7 +2361,7 @@
    }
   },
   {
-   "n": 43,
+   "n": 30,
    "section": "pulled",
    "imdbId": "tt2510894",
    "title": "Hotel Transylvania 2",
@@ -2743,7 +2444,7 @@
    }
   },
   {
-   "n": 44,
+   "n": 31,
    "section": "pulled",
    "imdbId": "tt6954260",
    "title": "Great Hearts of Courage",
@@ -2797,7 +2498,7 @@
    }
   },
   {
-   "n": 45,
+   "n": 32,
    "section": "pulled",
    "imdbId": "tt4136198",
    "title": "Pilchuck: A Dance with Fire",
@@ -2843,7 +2544,7 @@
    }
   },
   {
-   "n": 46,
+   "n": 33,
    "section": "pulled",
    "imdbId": "tt3484006",
    "title": "Maidens of the Sea",
@@ -2925,7 +2626,7 @@
    }
   },
   {
-   "n": 47,
+   "n": 34,
    "section": "pulled",
    "imdbId": "tt1121096",
    "title": "Seventh Son",
@@ -3010,7 +2711,7 @@
    }
   },
   {
-   "n": 48,
+   "n": 35,
    "section": "pulled",
    "imdbId": "tt2692250",
    "title": "Night at the Museum: Secret of the Tomb",
@@ -3096,7 +2797,7 @@
    }
   },
   {
-   "n": 49,
+   "n": 36,
    "section": "pulled",
    "imdbId": "tt0910885",
    "title": "A Merry Friggin' Christmas",
@@ -3178,7 +2879,7 @@
    }
   },
   {
-   "n": 50,
+   "n": 37,
    "section": "pulled",
    "imdbId": "tt1294970",
    "title": "The Angriest Man in Brooklyn",
@@ -3261,7 +2962,7 @@
    }
   },
   {
-   "n": 51,
+   "n": 38,
    "section": "pulled",
    "imdbId": "tt1309366",
    "title": "Audrey",
@@ -3344,7 +3045,7 @@
    }
   },
   {
-   "n": 52,
+   "n": 39,
    "section": "pulled",
    "imdbId": "tt4048732",
    "title": "My Dad Is Scrooge",
@@ -3426,7 +3127,7 @@
    }
   },
   {
-   "n": 53,
+   "n": 40,
    "section": "pulled",
    "imdbId": "tt30400532",
    "title": "Robin Williams - Live Across Australia",
@@ -3476,7 +3177,7 @@
    }
   },
   {
-   "n": 54,
+   "n": 41,
    "section": "pulled",
    "imdbId": "tt2624412",
    "title": "Boulevard",
@@ -3558,7 +3259,7 @@
    }
   },
   {
-   "n": 55,
+   "n": 42,
    "section": "pulled",
    "imdbId": "tt0435651",
    "title": "The Giver",
@@ -3642,7 +3343,7 @@
    }
   },
   {
-   "n": 56,
+   "n": 43,
    "section": "pulled",
    "imdbId": "tt0790736",
    "title": "R.I.P.D.",
@@ -3728,7 +3429,7 @@
    }
   },
   {
-   "n": 57,
+   "n": 44,
    "section": "pulled",
    "imdbId": "tt1931435",
    "title": "The Big Wedding",
@@ -3812,7 +3513,7 @@
    }
   },
   {
-   "n": 58,
+   "n": 45,
    "section": "pulled",
    "imdbId": "tt2710104",
    "title": "The Crazy Ones",
@@ -3916,7 +3617,7 @@
    }
   },
   {
-   "n": 59,
+   "n": 46,
    "section": "pulled",
    "imdbId": "tt2338232",
    "title": "The Michael J. Fox Show",
@@ -4027,7 +3728,7 @@
    }
   },
   {
-   "n": 60,
+   "n": 47,
    "section": "pulled",
    "imdbId": "tt2462824",
    "title": "This Magic Moment",
@@ -4109,7 +3810,7 @@
    }
   },
   {
-   "n": 61,
+   "n": 48,
    "section": "pulled",
    "imdbId": "tt1839642",
    "title": "The Face of Love",
@@ -4192,7 +3893,7 @@
    }
   },
   {
-   "n": 62,
+   "n": 49,
    "section": "pulled",
    "imdbId": "tt2855192",
    "title": "Stagecoach Festival Live",
@@ -4258,7 +3959,7 @@
    }
   },
   {
-   "n": 63,
+   "n": 50,
    "section": "pulled",
    "imdbId": "tt1049406",
    "title": "Pablo",
@@ -4310,7 +4011,7 @@
    }
   },
   {
-   "n": 64,
+   "n": 51,
    "section": "pulled",
    "imdbId": "tt0837562",
    "title": "Hotel Transylvania",
@@ -4396,7 +4097,7 @@
    }
   },
   {
-   "n": 65,
+   "n": 52,
    "section": "pulled",
    "imdbId": "tt2375255",
    "title": "Liz & Dick",
@@ -4478,7 +4179,7 @@
    }
   },
   {
-   "n": 66,
+   "n": 53,
    "section": "pulled",
    "imdbId": "tt1694020",
    "title": "The Guilt Trip",
@@ -4561,7 +4262,7 @@
    }
   },
   {
-   "n": 67,
+   "n": 54,
    "section": "pulled",
    "imdbId": "tt2357199",
    "title": "Making the Magic: Disneyland Paris - 20th Anniversary",
@@ -4642,7 +4343,7 @@
    }
   },
   {
-   "n": 68,
+   "n": 55,
    "section": "pulled",
    "imdbId": "tt1402488",
    "title": "Happy Feet Two",
@@ -4731,7 +4432,7 @@
    }
   },
   {
-   "n": 69,
+   "n": 56,
    "section": "pulled",
    "imdbId": "tt1831829",
    "title": "William & Kate",
@@ -4813,7 +4514,7 @@
    }
   },
   {
-   "n": 70,
+   "n": 57,
    "section": "pulled",
    "imdbId": "tt1830622",
    "title": "Happily Divorced",
@@ -4918,7 +4619,7 @@
    }
   },
   {
-   "n": 71,
+   "n": 58,
    "section": "pulled",
    "imdbId": "tt1083462",
    "title": "Mardi Gras: Spring Break",
@@ -5000,7 +4701,7 @@
    }
   },
   {
-   "n": 72,
+   "n": 59,
    "section": "pulled",
    "imdbId": "tt2078672",
    "title": "Love's Christmas Journey",
@@ -5083,7 +4784,7 @@
    }
   },
   {
-   "n": 73,
+   "n": 60,
    "section": "pulled",
    "imdbId": "tt1104001",
    "title": "Tron: Legacy",
@@ -5170,7 +4871,7 @@
    }
   },
   {
-   "n": 74,
+   "n": 61,
    "section": "pulled",
    "imdbId": "tt1403865",
    "title": "True Grit",
@@ -5255,7 +4956,7 @@
    }
   },
   {
-   "n": 75,
+   "n": 62,
    "section": "pulled",
    "imdbId": "tt1078912",
    "title": "Night at the Museum: Battle of the Smithsonian",
@@ -5338,7 +5039,7 @@
    }
   },
   {
-   "n": 76,
+   "n": 63,
    "section": "pulled",
    "imdbId": "tt0976238",
    "title": "Old Dogs",
@@ -5421,7 +5122,7 @@
    }
   },
   {
-   "n": 77,
+   "n": 64,
    "section": "pulled",
    "imdbId": "tt1262981",
    "title": "World's Greatest Dad",
@@ -5503,7 +5204,7 @@
    }
   },
   {
-   "n": 78,
+   "n": 65,
    "section": "pulled",
    "imdbId": "tt0808232",
    "title": "A Dog Year",
@@ -5586,7 +5287,7 @@
    }
   },
   {
-   "n": 79,
+   "n": 66,
    "section": "pulled",
    "imdbId": "tt1234548",
    "title": "The Men Who Stare at Goats",
@@ -5669,7 +5370,7 @@
    }
   },
   {
-   "n": 80,
+   "n": 67,
    "section": "pulled",
    "imdbId": "tt1007018",
    "title": "The Open Road",
@@ -5747,7 +5448,7 @@
    }
   },
   {
-   "n": 81,
+   "n": 68,
    "section": "pulled",
    "imdbId": "tt2003443",
    "title": "HA! The Web Series",
@@ -5832,7 +5533,7 @@
    }
   },
   {
-   "n": 82,
+   "n": 69,
    "section": "pulled",
    "imdbId": "tt1263670",
    "title": "Crazy Heart",
@@ -5915,7 +5616,7 @@
    }
   },
   {
-   "n": 83,
+   "n": 70,
    "section": "pulled",
    "imdbId": "tt1297854",
    "title": "The Wishing Well",
@@ -5997,7 +5698,7 @@
    }
   },
   {
-   "n": 84,
+   "n": 71,
    "section": "pulled",
    "imdbId": "tt0371746",
    "title": "Iron Man",
@@ -6086,7 +5787,7 @@
    }
   },
   {
-   "n": 85,
+   "n": 72,
    "section": "pulled",
    "imdbId": "tt1172069",
    "title": "Polar Opposites",
@@ -6168,7 +5869,7 @@
    }
   },
   {
-   "n": 86,
+   "n": 73,
    "section": "pulled",
    "imdbId": "tt0423294",
    "title": "Surf's Up",
@@ -6256,7 +5957,7 @@
    }
   },
   {
-   "n": 87,
+   "n": 74,
    "section": "pulled",
    "imdbId": "tt0762114",
    "title": "License to Wed",
@@ -6341,7 +6042,7 @@
    }
   },
   {
-   "n": 88,
+   "n": 75,
    "section": "pulled",
    "imdbId": "tt0475431",
    "title": "Permanent Vacation",
@@ -6425,7 +6126,7 @@
    }
   },
   {
-   "n": 89,
+   "n": 76,
    "section": "pulled",
    "imdbId": "tt0897330",
    "title": "Saints & Sinners",
@@ -6513,7 +6214,7 @@
    }
   },
   {
-   "n": 90,
+   "n": 77,
    "section": "pulled",
    "imdbId": "tt0426931",
    "title": "August Rush",
@@ -6597,7 +6298,7 @@
    }
   },
   {
-   "n": 91,
+   "n": 78,
    "section": "pulled",
    "imdbId": "tt0477347",
    "title": "Night at the Museum",
@@ -6681,7 +6382,7 @@
    }
   },
   {
-   "n": 92,
+   "n": 79,
    "section": "pulled",
    "imdbId": "tt0493306",
    "title": "Stanley's Dinosaur Round-Up",
@@ -6765,7 +6466,7 @@
    }
   },
   {
-   "n": 93,
+   "n": 80,
    "section": "pulled",
    "imdbId": "tt0483726",
    "title": "Man of the Year",
@@ -6847,7 +6548,7 @@
    }
   },
   {
-   "n": 94,
+   "n": 81,
    "section": "pulled",
    "imdbId": "tt0430634",
    "title": "Stick It",
@@ -6929,7 +6630,7 @@
    }
   },
   {
-   "n": 95,
+   "n": 82,
    "section": "pulled",
    "imdbId": "tt0461721",
    "title": "Four Kings",
@@ -7024,7 +6725,7 @@
    }
   },
   {
-   "n": 96,
+   "n": 83,
    "section": "pulled",
    "imdbId": "tt0448075",
    "title": "The Night Listener",
@@ -7108,7 +6809,7 @@
    }
   },
   {
-   "n": 97,
+   "n": 84,
    "section": "pulled",
    "imdbId": "tt0857308",
    "title": "Chasing the Lotus",
@@ -7154,7 +6855,7 @@
    }
   },
   {
-   "n": 98,
+   "n": 85,
    "section": "pulled",
    "imdbId": "tt0358082",
    "title": "Robots",
@@ -7242,7 +6943,7 @@
    }
   },
   {
-   "n": 99,
+   "n": 86,
    "section": "pulled",
    "imdbId": "tt0402850",
    "title": "The Big White",
@@ -7324,7 +7025,7 @@
    }
   },
   {
-   "n": 100,
+   "n": 87,
    "section": "pulled",
    "imdbId": "tt0405163",
    "title": "The Amateurs",
@@ -7406,7 +7107,7 @@
    }
   },
   {
-   "n": 101,
+   "n": 88,
    "section": "pulled",
    "imdbId": "tt0393685",
    "title": "Santa's Slay",
@@ -7488,7 +7189,7 @@
    }
   },
   {
-   "n": 102,
+   "n": 89,
    "section": "pulled",
    "imdbId": "tt0482458",
    "title": "Backstage at the Bowl",
@@ -7534,7 +7235,7 @@
    }
   },
   {
-   "n": 103,
+   "n": 90,
    "section": "pulled",
    "imdbId": "tt0410764",
    "title": "Tideland",
@@ -7618,7 +7319,7 @@
    }
   },
   {
-   "n": 104,
+   "n": 91,
    "section": "pulled",
    "imdbId": "tt0439719",
    "title": "Mystery Woman: Vision of a Murder",
@@ -7701,7 +7402,7 @@
    }
   },
   {
-   "n": 105,
+   "n": 92,
    "section": "pulled",
    "imdbId": "tt0372334",
    "title": "House of D",
@@ -7783,7 +7484,7 @@
    }
   },
   {
-   "n": 106,
+   "n": 93,
    "section": "pulled",
    "imdbId": "tt0348593",
    "title": "The Door in the Floor",
@@ -7866,7 +7567,7 @@
    }
   },
   {
-   "n": 107,
+   "n": 94,
    "section": "pulled",
    "imdbId": "tt0364343",
    "title": "The Final Cut",
@@ -7948,7 +7649,7 @@
    }
   },
   {
-   "n": 108,
+   "n": 95,
    "section": "pulled",
    "imdbId": "tt0319829",
    "title": "Masked and Anonymous",
@@ -8031,7 +7732,7 @@
    }
   },
   {
-   "n": 109,
+   "n": 96,
    "section": "pulled",
    "imdbId": "tt0381911",
    "title": "Beautiful Girl",
@@ -8115,7 +7816,7 @@
    }
   },
   {
-   "n": 110,
+   "n": 97,
    "section": "pulled",
    "imdbId": "tt0329575",
    "title": "Seabiscuit",
@@ -8198,7 +7899,7 @@
    }
   },
   {
-   "n": 111,
+   "n": 98,
    "section": "pulled",
    "imdbId": "tt0165832",
    "title": "Interstate 60",
@@ -8280,7 +7981,7 @@
    }
   },
   {
-   "n": 112,
+   "n": 99,
    "section": "pulled",
    "imdbId": "tt0243585",
    "title": "Stuart Little 2",
@@ -8364,7 +8065,7 @@
    }
   },
   {
-   "n": 113,
+   "n": 100,
    "section": "pulled",
    "imdbId": "tt0266452",
    "title": "Death to Smoochy",
@@ -8446,7 +8147,7 @@
    }
   },
   {
-   "n": 114,
+   "n": 101,
    "section": "pulled",
    "imdbId": "tt0282521",
    "title": "Get a Clue",
@@ -8528,7 +8229,7 @@
    }
   },
   {
-   "n": 115,
+   "n": 102,
    "section": "pulled",
    "imdbId": "tt0308514",
    "title": "Lost in La Mancha",
@@ -8576,7 +8277,7 @@
    }
   },
   {
-   "n": 116,
+   "n": 103,
    "section": "pulled",
    "imdbId": "tt0278504",
    "title": "Insomnia",
@@ -8660,7 +8361,7 @@
    }
   },
   {
-   "n": 117,
+   "n": 104,
    "section": "pulled",
    "imdbId": "tt0230011",
    "title": "Atlantis: The Lost Empire",
@@ -8750,7 +8451,7 @@
    }
   },
   {
-   "n": 118,
+   "n": 105,
    "section": "pulled",
    "imdbId": "tt0265709",
    "title": "Scenes of the Crime",
@@ -8834,7 +8535,7 @@
    }
   },
   {
-   "n": 119,
+   "n": 106,
    "section": "pulled",
    "imdbId": "tt0274262",
    "title": "Heavy Gear",
@@ -8938,7 +8639,7 @@
    }
   },
   {
-   "n": 120,
+   "n": 107,
    "section": "pulled",
    "imdbId": "tt0315068",
    "title": "Stanley",
@@ -9046,7 +8747,7 @@
    }
   },
   {
-   "n": 121,
+   "n": 108,
    "section": "pulled",
    "imdbId": "tt0272152",
    "title": "K-PAX",
@@ -9129,7 +8830,7 @@
    }
   },
   {
-   "n": 122,
+   "n": 109,
    "section": "pulled",
    "imdbId": "tt0266824",
    "title": "The Painting",
@@ -9212,7 +8913,7 @@
    }
   },
   {
-   "n": 123,
+   "n": 110,
    "section": "pulled",
    "imdbId": "tt0249983",
    "title": "The New Adventures of Spin and Marty: Suspect Behavior",
@@ -9295,7 +8996,7 @@
    }
   },
   {
-   "n": 124,
+   "n": 111,
    "section": "pulled",
    "imdbId": "tt0250593",
    "title": "Mom's Got a Date with a Vampire",
@@ -9378,7 +9079,7 @@
    }
   },
   {
-   "n": 125,
+   "n": 112,
    "section": "pulled",
    "imdbId": "tt0239867",
    "title": "Raising the Mammoth",
@@ -9424,7 +9125,7 @@
    }
   },
   {
-   "n": 126,
+   "n": 113,
    "section": "pulled",
    "imdbId": "tt0208874",
    "title": "The Contender",
@@ -9506,7 +9207,7 @@
    }
   },
   {
-   "n": 127,
+   "n": 114,
    "section": "pulled",
    "imdbId": "tt0137363",
    "title": "Arlington Road",
@@ -9588,7 +9289,7 @@
    }
   },
   {
-   "n": 128,
+   "n": 115,
    "section": "pulled",
    "imdbId": "tt0164912",
    "title": "Stuart Little",
@@ -9672,7 +9373,7 @@
    }
   },
   {
-   "n": 129,
+   "n": 116,
    "section": "pulled",
    "imdbId": "tt0120716",
    "title": "Jakob the Liar",
@@ -9756,7 +9457,7 @@
    }
   },
   {
-   "n": 130,
+   "n": 117,
    "section": "pulled",
    "imdbId": "tt0255574",
    "title": "Saturday Night Live: The Best of Chris Rock",
@@ -9821,7 +9522,7 @@
    }
   },
   {
-   "n": 131,
+   "n": 118,
    "section": "pulled",
    "imdbId": "tt0164108",
    "title": "The Muse",
@@ -9904,7 +9605,7 @@
    }
   },
   {
-   "n": 132,
+   "n": 119,
    "section": "pulled",
    "imdbId": "tt0174204",
    "title": "Simpatico",
@@ -9988,7 +9689,7 @@
    }
   },
   {
-   "n": 133,
+   "n": 120,
    "section": "pulled",
    "imdbId": "tt0118715",
    "title": "The Big Lebowski",
@@ -10072,7 +9773,7 @@
    }
   },
   {
-   "n": 134,
+   "n": 121,
    "section": "pulled",
    "imdbId": "tt0126861",
    "title": "Denial",
@@ -10154,7 +9855,7 @@
    }
   },
   {
-   "n": 135,
+   "n": 122,
    "section": "pulled",
    "imdbId": "tt0120889",
    "title": "What Dreams May Come",
@@ -10237,7 +9938,7 @@
    }
   },
   {
-   "n": 136,
+   "n": 123,
    "section": "pulled",
    "imdbId": "tt0175145",
    "title": "Second Chances",
@@ -10320,7 +10021,7 @@
    }
   },
   {
-   "n": 137,
+   "n": 124,
    "section": "pulled",
    "imdbId": "tt0138964",
    "title": "Great Minds Think 4 Themselves",
@@ -10372,7 +10073,7 @@
    }
   },
   {
-   "n": 138,
+   "n": 125,
    "section": "pulled",
    "imdbId": "tt0119109",
    "title": "Fathers' Day",
@@ -10456,7 +10157,7 @@
    }
   },
   {
-   "n": 139,
+   "n": 126,
    "section": "pulled",
    "imdbId": "tt0119137",
    "title": "Flubber",
@@ -10540,7 +10241,7 @@
    }
   },
   {
-   "n": 140,
+   "n": 127,
    "section": "pulled",
    "imdbId": "tt0118691",
    "title": "The Beautician and the Beast",
@@ -10622,7 +10323,7 @@
    }
   },
   {
-   "n": 141,
+   "n": 128,
    "section": "pulled",
    "imdbId": "tt0119217",
    "title": "Good Will Hunting",
@@ -10705,7 +10406,7 @@
    }
   },
   {
-   "n": 142,
+   "n": 129,
    "section": "pulled",
    "imdbId": "tt0179036",
    "title": "One Saturday Morning",
@@ -10791,7 +10492,7 @@
    }
   },
   {
-   "n": 143,
+   "n": 130,
    "section": "pulled",
    "imdbId": "tt0116552",
    "title": "Homeward Bound II: Lost in San Francisco",
@@ -10875,7 +10576,7 @@
    }
   },
   {
-   "n": 144,
+   "n": 131,
    "section": "pulled",
    "imdbId": "tt0118158",
    "title": "White Squall",
@@ -10959,7 +10660,7 @@
    }
   },
   {
-   "n": 145,
+   "n": 132,
    "section": "pulled",
    "imdbId": "tt0116669",
    "title": "Jack",
@@ -11042,7 +10743,7 @@
    }
   },
   {
-   "n": 146,
+   "n": 133,
    "section": "pulled",
    "imdbId": "tt0115685",
    "title": "The Birdcage",
@@ -11128,7 +10829,7 @@
    }
   },
   {
-   "n": 147,
+   "n": 134,
    "section": "pulled",
    "imdbId": "tt0116996",
    "title": "Mars Attacks!",
@@ -11215,7 +10916,7 @@
    }
   },
   {
-   "n": 148,
+   "n": 135,
    "section": "pulled",
    "imdbId": "tt0115369",
    "title": "Spin City",
@@ -11346,7 +11047,7 @@
    }
   },
   {
-   "n": 149,
+   "n": 136,
    "section": "pulled",
    "imdbId": "tt0116365",
    "title": "The Frighteners",
@@ -11429,7 +11130,7 @@
    }
   },
   {
-   "n": 150,
+   "n": 137,
    "section": "pulled",
    "imdbId": "tt0116527",
    "title": "Hidden in America",
@@ -11512,7 +11213,7 @@
    }
   },
   {
-   "n": 151,
+   "n": 138,
    "section": "pulled",
    "imdbId": "tt0116781",
    "title": "A Kiss So Deadly",
@@ -11595,7 +11296,7 @@
    }
   },
   {
-   "n": 152,
+   "n": 139,
    "section": "pulled",
    "imdbId": "tt0119083",
    "title": "Everything to Gain",
@@ -11678,7 +11379,7 @@
    }
   },
   {
-   "n": 153,
+   "n": 140,
    "section": "pulled",
    "imdbId": "tt0114938",
    "title": "Wild Bill",
@@ -11762,7 +11463,7 @@
    }
   },
   {
-   "n": 154,
+   "n": 141,
    "section": "pulled",
    "imdbId": "tt0113986",
    "title": "Nine Months",
@@ -11845,7 +11546,7 @@
    }
   },
   {
-   "n": 155,
+   "n": 142,
    "section": "pulled",
    "imdbId": "tt0112541",
    "title": "Blue in the Face",
@@ -11930,7 +11631,7 @@
    }
   },
   {
-   "n": 156,
+   "n": 143,
    "section": "pulled",
    "imdbId": "tt0112346",
    "title": "The American President",
@@ -12012,7 +11713,7 @@
    }
   },
   {
-   "n": 157,
+   "n": 144,
    "section": "pulled",
    "imdbId": "tt0109303",
    "title": "Blown Away",
@@ -12096,7 +11797,7 @@
    }
   },
   {
-   "n": 158,
+   "n": 145,
    "section": "pulled",
    "imdbId": "tt0106379",
    "title": "Being Human",
@@ -12178,7 +11879,7 @@
    }
   },
   {
-   "n": 159,
+   "n": 146,
    "section": "pulled",
    "imdbId": "tt0109644",
    "title": "Don't Drink the Water",
@@ -12260,7 +11961,7 @@
    }
   },
   {
-   "n": 160,
+   "n": 147,
    "section": "pulled",
    "imdbId": "tt0109936",
    "title": "Greedy",
@@ -12343,7 +12044,7 @@
    }
   },
   {
-   "n": 161,
+   "n": 148,
    "section": "pulled",
    "imdbId": "tt0109376",
    "title": "Car 54, Where Are You?",
@@ -12429,7 +12130,7 @@
    }
   },
   {
-   "n": 162,
+   "n": 149,
    "section": "pulled",
    "imdbId": "tt1188111",
    "title": "McBride and Groom",
@@ -12488,7 +12189,7 @@
    }
   },
   {
-   "n": 163,
+   "n": 150,
    "section": "pulled",
    "imdbId": "tt0107131",
    "title": "Homeward Bound: The Incredible Journey",
@@ -12572,7 +12273,7 @@
    }
   },
   {
-   "n": 164,
+   "n": 151,
    "section": "pulled",
    "imdbId": "tt0106941",
    "title": "For Love or Money",
@@ -12655,7 +12356,7 @@
    }
   },
   {
-   "n": 165,
+   "n": 152,
    "section": "pulled",
    "imdbId": "tt0107413",
    "title": "Life with Mikey",
@@ -12737,7 +12438,7 @@
    }
   },
   {
-   "n": 166,
+   "n": 153,
    "section": "pulled",
    "imdbId": "tt0108557",
    "title": "Where the Rivers Flow North",
@@ -12821,7 +12522,7 @@
    }
   },
   {
-   "n": 167,
+   "n": 154,
    "section": "pulled",
    "imdbId": "tt0106881",
    "title": "Fearless",
@@ -12903,7 +12604,7 @@
    }
   },
   {
-   "n": 168,
+   "n": 155,
    "section": "pulled",
    "imdbId": "tt0108473",
    "title": "The Vanishing",
@@ -12986,7 +12687,7 @@
    }
   },
   {
-   "n": 169,
+   "n": 156,
    "section": "pulled",
    "imdbId": "tt0108580",
    "title": "Without Warning: Terror in the Towers",
@@ -13069,7 +12770,7 @@
    }
   },
   {
-   "n": 170,
+   "n": 157,
    "section": "pulled",
    "imdbId": "tt0104254",
    "title": "FernGully: The Last Rainforest",
@@ -13152,7 +12853,7 @@
    }
   },
   {
-   "n": 171,
+   "n": 158,
    "section": "pulled",
    "imdbId": "tt0105629",
    "title": "Toys",
@@ -13235,7 +12936,7 @@
    }
   },
   {
-   "n": 172,
+   "n": 159,
    "section": "pulled",
    "imdbId": "tt0108528",
    "title": "We're Talkin' Serious Money",
@@ -13318,7 +13019,7 @@
    }
   },
   {
-   "n": 173,
+   "n": 160,
    "section": "pulled",
    "imdbId": "tt0104059",
    "title": "Day-O",
@@ -13400,7 +13101,7 @@
    }
   },
   {
-   "n": 174,
+   "n": 161,
    "section": "pulled",
    "imdbId": "tt0103670",
    "title": "American Heart",
@@ -13484,7 +13185,7 @@
    }
   },
   {
-   "n": 175,
+   "n": 162,
    "section": "pulled",
    "imdbId": "tt0102004",
    "title": "The Hard Way",
@@ -13568,7 +13269,7 @@
    }
   },
   {
-   "n": 176,
+   "n": 163,
    "section": "pulled",
    "imdbId": "tt0103272",
    "title": "A Wish for Wings That Work",
@@ -13650,7 +13351,7 @@
    }
   },
   {
-   "n": 177,
+   "n": 164,
    "section": "pulled",
    "imdbId": "tt0102898",
    "title": "Shakes the Clown",
@@ -13732,7 +13433,7 @@
    }
   },
   {
-   "n": 178,
+   "n": 165,
    "section": "pulled",
    "imdbId": "tt0101889",
    "title": "The Fisher King",
@@ -13814,7 +13515,7 @@
    }
   },
   {
-   "n": 179,
+   "n": 166,
    "section": "pulled",
    "imdbId": "tt0101745",
    "title": "Doc Hollywood",
@@ -13900,7 +13601,7 @@
    }
   },
   {
-   "n": 180,
+   "n": 167,
    "section": "pulled",
    "imdbId": "tt0101172",
    "title": "Princesses",
@@ -13988,7 +13689,7 @@
    }
   },
   {
-   "n": 181,
+   "n": 168,
    "section": "pulled",
    "imdbId": "tt0101669",
    "title": "Dead Again",
@@ -14070,7 +13771,7 @@
    }
   },
   {
-   "n": 182,
+   "n": 169,
    "section": "pulled",
    "imdbId": "tt0102713",
    "title": "The Prince of Tides",
@@ -14153,7 +13854,7 @@
    }
   },
   {
-   "n": 183,
+   "n": 170,
    "section": "pulled",
    "imdbId": "tt0099077",
    "title": "Awakenings",
@@ -14236,7 +13937,7 @@
    }
   },
   {
-   "n": 184,
+   "n": 171,
    "section": "pulled",
    "imdbId": "tt0099204",
    "title": "Cadillac Man",
@@ -14318,7 +14019,7 @@
    }
   },
   {
-   "n": 185,
+   "n": 172,
    "section": "pulled",
    "imdbId": "tt1146286",
    "title": "Hurricane Sam",
@@ -14402,7 +14103,7 @@
    }
   },
   {
-   "n": 186,
+   "n": 173,
    "section": "pulled",
    "imdbId": "tt0103069",
    "title": "Texasville",
@@ -14485,7 +14186,7 @@
    }
   },
   {
-   "n": 187,
+   "n": 174,
    "section": "pulled",
    "imdbId": "tt0097027",
    "title": "Casualties of War",
@@ -14568,7 +14269,7 @@
    }
   },
   {
-   "n": 188,
+   "n": 175,
    "section": "pulled",
    "imdbId": "tt0097165",
    "title": "Dead Poets Society",
@@ -14650,7 +14351,7 @@
    }
   },
   {
-   "n": 189,
+   "n": 176,
    "section": "pulled",
    "imdbId": "tt0097322",
    "title": "The Fabulous Baker Boys",
@@ -14732,7 +14433,7 @@
    }
   },
   {
-   "n": 190,
+   "n": 177,
    "section": "pulled",
    "imdbId": "tt0097600",
    "title": "It Had to Be You",
@@ -14815,7 +14516,7 @@
    }
   },
   {
-   "n": 191,
+   "n": 178,
    "section": "pulled",
    "imdbId": "tt0100908",
    "title": "Wedding Band",
@@ -14897,7 +14598,7 @@
    }
   },
   {
-   "n": 192,
+   "n": 179,
    "section": "pulled",
    "imdbId": "tt0169511",
    "title": "What's Alan Watching?",
@@ -14981,7 +14682,7 @@
    }
   },
   {
-   "n": 193,
+   "n": 180,
    "section": "pulled",
    "imdbId": "tt0098283",
    "title": "See You in the Morning",
@@ -15063,7 +14764,7 @@
    }
   },
   {
-   "n": 194,
+   "n": 181,
    "section": "pulled",
    "imdbId": "tt0097787",
    "title": "Love and Betrayal",
@@ -15145,7 +14846,7 @@
    }
   },
   {
-   "n": 195,
+   "n": 182,
    "section": "pulled",
    "imdbId": "tt0098479",
    "title": "Till We Meet Again",
@@ -15228,7 +14929,7 @@
    }
   },
   {
-   "n": 196,
+   "n": 183,
    "section": "pulled",
    "imdbId": "tt0096316",
    "title": "Tucker: The Man and His Dream",
@@ -15311,7 +15012,7 @@
    }
   },
   {
-   "n": 197,
+   "n": 184,
    "section": "pulled",
    "imdbId": "tt0094799",
    "title": "Bright Lights, Big City",
@@ -15393,7 +15094,7 @@
    }
   },
   {
-   "n": 198,
+   "n": 185,
    "section": "pulled",
    "imdbId": "tt0093105",
    "title": "Good Morning, Vietnam",
@@ -15476,7 +15177,7 @@
    }
   },
   {
-   "n": 199,
+   "n": 186,
    "section": "pulled",
    "imdbId": "tt0245985",
    "title": "Jonathan Winters: On the Ledge",
@@ -15552,7 +15253,7 @@
    }
   },
   {
-   "n": 200,
+   "n": 187,
    "section": "pulled",
    "imdbId": "tt0093936",
    "title": "The Secret of My Success",
@@ -15636,7 +15337,7 @@
    }
   },
   {
-   "n": 201,
+   "n": 188,
    "section": "pulled",
    "imdbId": "tt0093596",
    "title": "Nadine",
@@ -15718,7 +15419,7 @@
    }
   },
   {
-   "n": 202,
+   "n": 189,
    "section": "pulled",
    "imdbId": "tt0093415",
    "title": "Light of Day",
@@ -15800,7 +15501,7 @@
    }
   },
   {
-   "n": 203,
+   "n": 190,
    "section": "pulled",
    "imdbId": "tt0093660",
    "title": "Nuts",
@@ -15884,7 +15585,7 @@
    }
   },
   {
-   "n": 204,
+   "n": 191,
    "section": "pulled",
    "imdbId": "tt0090568",
    "title": "8 Million Ways to Die",
@@ -15970,7 +15671,7 @@
    }
   },
   {
-   "n": 205,
+   "n": 192,
    "section": "pulled",
    "imdbId": "tt0090856",
    "title": "Club Paradise",
@@ -16057,7 +15758,7 @@
    }
   },
   {
-   "n": 206,
+   "n": 193,
    "section": "pulled",
    "imdbId": "tt0090713",
    "title": "The Best of Times",
@@ -16139,7 +15840,7 @@
    }
   },
   {
-   "n": 207,
+   "n": 194,
    "section": "pulled",
    "imdbId": "tt0271901",
    "title": "Charmed Lives",
@@ -16193,7 +15894,7 @@
    }
   },
   {
-   "n": 208,
+   "n": 195,
    "section": "pulled",
    "imdbId": "tt0091554",
    "title": "The Morning After",
@@ -16275,7 +15976,7 @@
    }
   },
   {
-   "n": 209,
+   "n": 196,
    "section": "pulled",
    "imdbId": "tt0091920",
    "title": "Seize the Day",
@@ -16358,7 +16059,7 @@
    }
   },
   {
-   "n": 210,
+   "n": 197,
    "section": "pulled",
    "imdbId": "tt0089125",
    "title": "Family Ties Vacation",
@@ -16443,7 +16144,7 @@
    }
   },
   {
-   "n": 211,
+   "n": 198,
    "section": "pulled",
    "imdbId": "tt0089820",
    "title": "Poison Ivy",
@@ -16525,7 +16226,7 @@
    }
   },
   {
-   "n": 212,
+   "n": 199,
    "section": "pulled",
    "imdbId": "tt0090142",
    "title": "Teen Wolf",
@@ -16608,7 +16309,89 @@
    }
   },
   {
-   "n": 213,
+   "n": 200,
+   "section": "pulled",
+   "imdbId": "tt0089360",
+   "title": "Jagged Edge",
+   "year": 1985,
+   "type": "Movie",
+   "genre": "Drama, Mystery, Thriller",
+   "sheetRow": 194,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "Richard Marquand",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Jeff Bridges filmography",
+   "runtimeMinutes": 108,
+   "imdbRating": "6.5",
+   "imdbVotes": "19081",
+   "fullInfo": {
+    "imdb_id": "tt0089360",
+    "title": "Jagged Edge",
+    "year": "1985",
+    "type": "movie",
+    "runtime_minutes": 108,
+    "genres": "Drama,Mystery,Thriller",
+    "rating": "6.5",
+    "votes": "19081",
+    "directors": [
+     "Richard Marquand"
+    ],
+    "writers": [
+     "Joe Eszterhas"
+    ],
+    "cast": [
+     {
+      "name": "Jeff Bridges",
+      "character": "Jack Forrester"
+     },
+     {
+      "name": "Glenn Close",
+      "character": "Teddy Barnes"
+     },
+     {
+      "name": "Peter Coyote",
+      "character": "Thomas Krasny"
+     },
+     {
+      "name": "Robert Loggia",
+      "character": "Sam Ransom"
+     },
+     {
+      "name": "Maria Mayenzet",
+      "character": "Page Forrester"
+     },
+     {
+      "name": "Dave Austin",
+      "character": "Policeman"
+     },
+     {
+      "name": "Richard Partlow",
+      "character": "Policeman"
+     },
+     {
+      "name": "Lance Henriksen",
+      "character": "Frank Martin"
+     },
+     {
+      "name": "William Allen Young",
+      "character": "Greg Arnold"
+     },
+     {
+      "name": "Ben Hammer",
+      "character": "Dr. Goldman"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 201,
    "section": "pulled",
    "imdbId": "tt0086859",
    "title": "Against All Odds",
@@ -16691,7 +16474,7 @@
    }
   },
   {
-   "n": 214,
+   "n": 202,
    "section": "pulled",
    "imdbId": "tt0087747",
    "title": "Moscow on the Hudson",
@@ -16774,7 +16557,7 @@
    }
   },
   {
-   "n": 215,
+   "n": 203,
    "section": "pulled",
    "imdbId": "tt0086785",
    "title": "Pryor's Place",
@@ -16864,7 +16647,7 @@
    }
   },
   {
-   "n": 216,
+   "n": 204,
    "section": "pulled",
    "imdbId": "tt0800153",
    "title": "P.O.P.",
@@ -16947,7 +16730,7 @@
    }
   },
   {
-   "n": 217,
+   "n": 205,
    "section": "pulled",
    "imdbId": "tt0088019",
    "title": "The Rosebud Beach Hotel",
@@ -17032,7 +16815,7 @@
    }
   },
   {
-   "n": 218,
+   "n": 206,
    "section": "pulled",
    "imdbId": "tt0083353",
    "title": "Young Lust",
@@ -17115,7 +16898,7 @@
    }
   },
   {
-   "n": 219,
+   "n": 207,
    "section": "pulled",
    "imdbId": "tt0088172",
    "title": "Starman",
@@ -17198,7 +16981,7 @@
    }
   },
   {
-   "n": 220,
+   "n": 208,
    "section": "pulled",
    "imdbId": "tt0086397",
    "title": "The Survivors",
@@ -17280,7 +17063,7 @@
    }
   },
   {
-   "n": 221,
+   "n": 209,
    "section": "pulled",
    "imdbId": "tt0085679",
    "title": "High School U.S.A.",
@@ -17363,7 +17146,7 @@
    }
   },
   {
-   "n": 222,
+   "n": 210,
    "section": "pulled",
    "imdbId": "tt0085450",
    "title": "Doctor Detroit",
@@ -17447,7 +17230,7 @@
    }
   },
   {
-   "n": 223,
+   "n": 211,
    "section": "pulled",
    "imdbId": "tt0287858",
    "title": "Jury",
@@ -17537,7 +17320,7 @@
    }
   },
   {
-   "n": 224,
+   "n": 212,
    "section": "pulled",
    "imdbId": "tt0086619",
    "title": "Yentl",
@@ -17621,7 +17404,92 @@
    }
   },
   {
-   "n": 225,
+   "n": 213,
+   "section": "pulled",
+   "imdbId": "tt0083739",
+   "title": "Class of 1984",
+   "year": 1982,
+   "type": "Movie",
+   "genre": "Action, Crime, Drama",
+   "sheetRow": 111,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "Mark L. Lester",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Michael J. Fox filmography",
+   "runtimeMinutes": 98,
+   "imdbRating": "6.5",
+   "imdbVotes": "15166",
+   "fullInfo": {
+    "imdb_id": "tt0083739",
+    "title": "Class of 1984",
+    "year": "1982",
+    "type": "movie",
+    "runtime_minutes": 98,
+    "genres": "Action,Crime,Drama",
+    "rating": "6.5",
+    "votes": "15166",
+    "directors": [
+     "Mark L. Lester"
+    ],
+    "writers": [
+     "Tom Holland",
+     "Mark L. Lester",
+     "John C.W. Saxton",
+     "Barry Schneider"
+    ],
+    "cast": [
+     {
+      "name": "Perry King",
+      "character": "Andrew Norris"
+     },
+     {
+      "name": "Merrie Lynn Ross",
+      "character": "Diane Norris"
+     },
+     {
+      "name": "Timothy Van Patten",
+      "character": "Peter Stegman"
+     },
+     {
+      "name": "Roddy McDowall",
+      "character": "Terry Corrigan"
+     },
+     {
+      "name": "Stefan Arngrim",
+      "character": "Drugstore"
+     },
+     {
+      "name": "Michael J. Fox",
+      "character": "Arthur"
+     },
+     {
+      "name": "Keith Knight",
+      "character": "Barnyard"
+     },
+     {
+      "name": "Lisa Langlois",
+      "character": "Patsy"
+     },
+     {
+      "name": "Neil Clifford",
+      "character": "Fallon"
+     },
+     {
+      "name": "Al Waxman",
+      "character": "Detective Stewiski"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 214,
    "section": "pulled",
    "imdbId": "tt0084827",
    "title": "Tron",
@@ -17704,7 +17572,7 @@
    }
   },
   {
-   "n": 226,
+   "n": 215,
    "section": "pulled",
    "imdbId": "tt0083450",
    "title": "Mork & Mindy/Laverne & Shirley/Fonz Hour",
@@ -17804,7 +17672,7 @@
    }
   },
   {
-   "n": 227,
+   "n": 216,
    "section": "pulled",
    "imdbId": "tt0084917",
    "title": "The World According to Garp",
@@ -17887,7 +17755,7 @@
    }
   },
   {
-   "n": 228,
+   "n": 217,
    "section": "pulled",
    "imdbId": "tt0084210",
    "title": "Kiss Me Goodbye",
@@ -17971,7 +17839,7 @@
    }
   },
   {
-   "n": 229,
+   "n": 218,
    "section": "pulled",
    "imdbId": "tt4341830",
    "title": "I'd Rather Be Calm",
@@ -18053,7 +17921,7 @@
    }
   },
   {
-   "n": 230,
+   "n": 219,
    "section": "pulled",
    "imdbId": "tt2140235",
    "title": "Pac Preview Party",
@@ -18131,7 +17999,7 @@
    }
   },
   {
-   "n": 231,
+   "n": 220,
    "section": "pulled",
    "imdbId": "tt0082001",
    "title": "All Night Long",
@@ -18213,7 +18081,7 @@
    }
   },
   {
-   "n": 232,
+   "n": 221,
    "section": "pulled",
    "imdbId": "tt0082220",
    "title": "Cutter's Way",
@@ -18296,7 +18164,7 @@
    }
   },
   {
-   "n": 233,
+   "n": 222,
    "section": "pulled",
    "imdbId": "tt11337306",
    "title": "11th Annual Entertainer of the Year Awards",
@@ -18354,7 +18222,7 @@
    }
   },
   {
-   "n": 234,
+   "n": 223,
    "section": "pulled",
    "imdbId": "tt0081353",
    "title": "Popeye",
@@ -18437,7 +18305,7 @@
    }
   },
   {
-   "n": 235,
+   "n": 224,
    "section": "pulled",
    "imdbId": "tt0080855",
    "title": "Heaven's Gate",
@@ -18519,7 +18387,7 @@
    }
   },
   {
-   "n": 236,
+   "n": 225,
    "section": "pulled",
    "imdbId": "tt0081159",
    "title": "Midnight Madness",
@@ -18603,7 +18471,7 @@
    }
   },
   {
-   "n": 237,
+   "n": 226,
    "section": "pulled",
    "imdbId": "tt0080809",
    "title": "Gorp",
@@ -18686,7 +18554,7 @@
    }
   },
   {
-   "n": 238,
+   "n": 227,
    "section": "pulled",
    "imdbId": "tt0080258",
    "title": "Palmerstown, U.S.A.",
@@ -18788,7 +18656,7 @@
    }
   },
   {
-   "n": 239,
+   "n": 228,
    "section": "pulled",
    "imdbId": "tt0079510",
    "title": "The Main Event",
@@ -18871,7 +18739,7 @@
    }
   },
   {
-   "n": 240,
+   "n": 229,
    "section": "pulled",
    "imdbId": "tt0078765",
    "title": "The American Success Company",
@@ -18954,7 +18822,7 @@
    }
   },
   {
-   "n": 241,
+   "n": 230,
    "section": "pulled",
    "imdbId": "tt0080139",
    "title": "Winter Kills",
@@ -19037,7 +18905,7 @@
    }
   },
   {
-   "n": 242,
+   "n": 231,
    "section": "pulled",
    "imdbId": "tt0248084",
    "title": "Heroes of Rock and Roll",
@@ -19085,7 +18953,7 @@
    }
   },
   {
-   "n": 243,
+   "n": 232,
    "section": "pulled",
    "imdbId": "tt0079462",
    "title": "Letters from Frank",
@@ -19170,7 +19038,7 @@
    }
   },
   {
-   "n": 244,
+   "n": 233,
    "section": "pulled",
    "imdbId": "tt6616016",
    "title": "Sorority '62",
@@ -19253,7 +19121,7 @@
    }
   },
   {
-   "n": 245,
+   "n": 234,
    "section": "pulled",
    "imdbId": "tt0074017",
    "title": "Leo and Me",
@@ -19339,7 +19207,7 @@
    }
   },
   {
-   "n": 246,
+   "n": 235,
    "section": "pulled",
    "imdbId": "tt15533170",
    "title": "Witch of Westminster Crossing",
@@ -19417,7 +19285,7 @@
    }
   },
   {
-   "n": 247,
+   "n": 236,
    "section": "pulled",
    "imdbId": "tt0078294",
    "title": "Somebody Killed Her Husband",
@@ -19499,7 +19367,7 @@
    }
   },
   {
-   "n": 248,
+   "n": 237,
    "section": "pulled",
    "imdbId": "tt0077158",
    "title": "American Hot Wax",
@@ -19582,7 +19450,7 @@
    }
   },
   {
-   "n": 249,
+   "n": 238,
    "section": "pulled",
    "imdbId": "tt0078330",
    "title": "Summer of Fear",
@@ -19666,7 +19534,7 @@
    }
   },
   {
-   "n": 250,
+   "n": 239,
    "section": "pulled",
    "imdbId": "tt0078641",
    "title": "Laugh-In",
@@ -19765,7 +19633,7 @@
    }
   },
   {
-   "n": 251,
+   "n": 240,
    "section": "pulled",
    "imdbId": "tt0075567",
    "title": "The Richard Pryor Show",
@@ -19856,7 +19724,7 @@
    }
   },
   {
-   "n": 252,
+   "n": 241,
    "section": "pulled",
    "imdbId": "tt0074751",
    "title": "King Kong",
@@ -19942,7 +19810,7 @@
    }
   },
   {
-   "n": 253,
+   "n": 242,
    "section": "pulled",
    "imdbId": "tt0075268",
    "title": "Stay Hungry",
@@ -20025,7 +19893,7 @@
    }
   },
   {
-   "n": 254,
+   "n": 243,
    "section": "pulled",
    "imdbId": "tt0075265",
    "title": "A Star Is Born",
@@ -20113,7 +19981,7 @@
    }
   },
   {
-   "n": 255,
+   "n": 244,
    "section": "pulled",
    "imdbId": "tt0073026",
    "title": "Funny Lady",
@@ -20196,7 +20064,7 @@
    }
   },
   {
-   "n": 256,
+   "n": 245,
    "section": "pulled",
    "imdbId": "tt0073096",
    "title": "Hearts of the West",
@@ -20278,7 +20146,7 @@
    }
   },
   {
-   "n": 257,
+   "n": 246,
    "section": "pulled",
    "imdbId": "tt0073605",
    "title": "Rancho Deluxe",
@@ -20360,7 +20228,7 @@
    }
   },
   {
-   "n": 258,
+   "n": 247,
    "section": "pulled",
    "imdbId": "tt0072288",
    "title": "Thunderbolt and Lightfoot",
@@ -20442,7 +20310,7 @@
    }
   },
   {
-   "n": 259,
+   "n": 248,
    "section": "pulled",
    "imdbId": "tt0071514",
    "title": "For Pete's Sake",
@@ -20525,7 +20393,7 @@
    }
   },
   {
-   "n": 260,
+   "n": 249,
    "section": "pulled",
    "imdbId": "tt0066592",
    "title": "The Yin and the Yang of Mr. Go",
@@ -20609,7 +20477,7 @@
    }
   },
   {
-   "n": 261,
+   "n": 250,
    "section": "pulled",
    "imdbId": "tt0070332",
    "title": "Lolly-Madonna XXX",
@@ -20692,7 +20560,7 @@
    }
   },
   {
-   "n": 262,
+   "n": 251,
    "section": "pulled",
    "imdbId": "tt0070903",
    "title": "The Way We Were",
@@ -20778,7 +20646,7 @@
    }
   },
   {
-   "n": 263,
+   "n": 252,
    "section": "pulled",
    "imdbId": "tt0070212",
    "title": "The Iceman Cometh",
@@ -20862,7 +20730,7 @@
    }
   },
   {
-   "n": 264,
+   "n": 253,
    "section": "pulled",
    "imdbId": "tt0070287",
    "title": "The Last American Hero",
@@ -20946,7 +20814,7 @@
    }
   },
   {
-   "n": 265,
+   "n": 254,
    "section": "pulled",
    "imdbId": "tt0068245",
    "title": "Bad Company",
@@ -21029,7 +20897,7 @@
    }
   },
   {
-   "n": 266,
+   "n": 255,
    "section": "pulled",
    "imdbId": "tt0069449",
    "title": "Up the Sandbox",
@@ -21112,7 +20980,7 @@
    }
   },
   {
-   "n": 267,
+   "n": 256,
    "section": "pulled",
    "imdbId": "tt0069495",
    "title": "What's Up, Doc?",
@@ -21197,7 +21065,7 @@
    }
   },
   {
-   "n": 268,
+   "n": 257,
    "section": "pulled",
    "imdbId": "tt0068575",
    "title": "Fat City",
@@ -21279,7 +21147,7 @@
    }
   },
   {
-   "n": 269,
+   "n": 258,
    "section": "pulled",
    "imdbId": "tt0065885",
    "title": "In Search of America",
@@ -21361,7 +21229,7 @@
    }
   },
   {
-   "n": 270,
+   "n": 259,
    "section": "pulled",
    "imdbId": "tt0067328",
    "title": "The Last Picture Show",
@@ -21437,6 +21305,734 @@
      {
       "name": "Sharon Ullrick",
       "character": "Charlene Duggs"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 260,
+   "section": "pulled",
+   "imdbId": "tt0066181",
+   "title": "On a Clear Day You Can See Forever",
+   "year": 1970,
+   "type": "Movie",
+   "genre": "Comedy, Drama, Fantasy",
+   "sheetRow": 152,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "Vincente Minnelli",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Barbra Streisand filmography",
+   "runtimeMinutes": 129,
+   "imdbRating": "6.4",
+   "imdbVotes": "4736",
+   "fullInfo": {
+    "imdb_id": "tt0066181",
+    "title": "On a Clear Day You Can See Forever",
+    "year": "1970",
+    "type": "movie",
+    "runtime_minutes": 129,
+    "genres": "Comedy,Drama,Fantasy",
+    "rating": "6.4",
+    "votes": "4736",
+    "directors": [
+     "Vincente Minnelli"
+    ],
+    "writers": [
+     "Alan Jay Lerner"
+    ],
+    "cast": [
+     {
+      "name": "Barbra Streisand",
+      "character": "Daisy Gamble"
+     },
+     {
+      "name": "Barbra Streisand",
+      "character": "Lady Melinda"
+     },
+     {
+      "name": "Yves Montand",
+      "character": "Dr. Marc Chabot"
+     },
+     {
+      "name": "Bob Newhart",
+      "character": "Dr. Mason Hume"
+     },
+     {
+      "name": "Larry Blyden",
+      "character": "Warren Pratt"
+     },
+     {
+      "name": "Simon Oakland",
+      "character": "Dr. Conrad Fuller"
+     },
+     {
+      "name": "Jack Nicholson",
+      "character": "Tad Pringle"
+     },
+     {
+      "name": "John Richardson",
+      "character": "Robert Tentrees"
+     },
+     {
+      "name": "Pamela Brown",
+      "character": "Mrs. Fitzherbert"
+     },
+     {
+      "name": "Irene Handl",
+      "character": "Winnie Wainwhisle"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 261,
+   "section": "pulled",
+   "imdbId": "tt0066195",
+   "title": "The Owl and the Pussycat",
+   "year": 1970,
+   "type": "Movie",
+   "genre": "Comedy, Romance",
+   "sheetRow": 153,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "Herbert Ross",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Barbra Streisand filmography",
+   "runtimeMinutes": 95,
+   "imdbRating": "6.4",
+   "imdbVotes": "4813",
+   "fullInfo": {
+    "imdb_id": "tt0066195",
+    "title": "The Owl and the Pussycat",
+    "year": "1970",
+    "type": "movie",
+    "runtime_minutes": 95,
+    "genres": "Comedy,Romance",
+    "rating": "6.4",
+    "votes": "4813",
+    "directors": [
+     "Herbert Ross"
+    ],
+    "writers": [
+     "Bill Manhoff",
+     "Buck Henry"
+    ],
+    "cast": [
+     {
+      "name": "Barbra Streisand",
+      "character": "Doris"
+     },
+     {
+      "name": "George Segal",
+      "character": "Felix"
+     },
+     {
+      "name": "Robert Klein",
+      "character": "Barney"
+     },
+     {
+      "name": "Allen Garfield",
+      "character": "Dress Shop Proprietor"
+     },
+     {
+      "name": "Roz Kelly",
+      "character": "Eleanor"
+     },
+     {
+      "name": "Jacques Sandulescu",
+      "character": "Rapzinsky"
+     },
+     {
+      "name": "Jack Manning",
+      "character": "Mr. Weyderhaus"
+     },
+     {
+      "name": "Grace Carney",
+      "character": "Mrs. Weyderhaus"
+     },
+     {
+      "name": "Barbara Anson",
+      "character": "Miss Weyderhaus"
+     },
+     {
+      "name": "Kim Chan",
+      "character": "Theatre Cashier"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 262,
+   "section": "pulled",
+   "imdbId": "tt0065810",
+   "title": "Halls of Anger",
+   "year": 1970,
+   "type": "Movie",
+   "genre": "Drama",
+   "sheetRow": 169,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "Paul Bogart",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Jeff Bridges filmography",
+   "runtimeMinutes": 96,
+   "imdbRating": "6.0",
+   "imdbVotes": "495",
+   "fullInfo": {
+    "imdb_id": "tt0065810",
+    "title": "Halls of Anger",
+    "year": "1970",
+    "type": "movie",
+    "runtime_minutes": 96,
+    "genres": "Drama",
+    "rating": "6.0",
+    "votes": "495",
+    "directors": [
+     "Paul Bogart"
+    ],
+    "writers": [
+     "John Herman Shaner",
+     "Al Ramrus"
+    ],
+    "cast": [
+     {
+      "name": "Calvin Lockhart",
+      "character": "Quincy Davis"
+     },
+     {
+      "name": "Janet MacLachlan",
+      "character": "Lorraine Nash"
+     },
+     {
+      "name": "Jeff Bridges",
+      "character": "Doug"
+     },
+     {
+      "name": "James A. Watson Jr.",
+      "character": "J.T. Watson"
+     },
+     {
+      "name": "Otis Day",
+      "character": "Lerone Johnson"
+     },
+     {
+      "name": "Edward Asner",
+      "character": "Ernie McKay"
+     },
+     {
+      "name": "John McLiam",
+      "character": "Boyd Wilkerson"
+     },
+     {
+      "name": "Rob Reiner",
+      "character": "Leaky Couloris"
+     },
+     {
+      "name": "Patricia Stich",
+      "character": "Sherry Vaughn"
+     },
+     {
+      "name": "Gary Tigerman",
+      "character": "Buchavitch"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 263,
+   "section": "pulled",
+   "imdbId": "tt10782330",
+   "title": "First Annual Entertainer of the Year Awards",
+   "year": 1970,
+   "type": "Show",
+   "genre": "Music",
+   "sheetRow": 151,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "John Moffitt",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Barbra Streisand filmography",
+   "runtimeMinutes": null,
+   "imdbRating": null,
+   "imdbVotes": null,
+   "fullInfo": {
+    "imdb_id": "tt10782330",
+    "title": "First Annual Entertainer of the Year Awards",
+    "year": "1970",
+    "type": "tvSpecial",
+    "runtime_minutes": null,
+    "genres": "Music",
+    "rating": null,
+    "votes": null,
+    "directors": [
+     "John Moffitt"
+    ],
+    "writers": [],
+    "cast": [
+     {
+      "name": "Barbra Streisand",
+      "character": ""
+     },
+     {
+      "name": "Ed Sullivan",
+      "character": "Host"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 264,
+   "section": "pulled",
+   "imdbId": "tt0064418",
+   "title": "Hello, Dolly!",
+   "year": 1969,
+   "type": "Movie",
+   "genre": "Adventure, Comedy, Musical",
+   "sheetRow": 150,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "Gene Kelly",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Barbra Streisand filmography",
+   "runtimeMinutes": 146,
+   "imdbRating": "7.1",
+   "imdbVotes": "18962",
+   "fullInfo": {
+    "imdb_id": "tt0064418",
+    "title": "Hello, Dolly!",
+    "year": "1969",
+    "type": "movie",
+    "runtime_minutes": 146,
+    "genres": "Adventure,Comedy,Musical",
+    "rating": "7.1",
+    "votes": "18962",
+    "directors": [
+     "Gene Kelly"
+    ],
+    "writers": [
+     "Michael Stewart",
+     "Thornton Wilder",
+     "Ernest Lehman",
+     "Johann Nestroy"
+    ],
+    "cast": [
+     {
+      "name": "Barbra Streisand",
+      "character": "Dolly Levi"
+     },
+     {
+      "name": "Walter Matthau",
+      "character": "Horace Vandergelder"
+     },
+     {
+      "name": "Michael Crawford",
+      "character": "Cornelius Hackl"
+     },
+     {
+      "name": "Marianne McAndrew",
+      "character": "Irene Molloy"
+     },
+     {
+      "name": "Danny Lockin",
+      "character": "Barnaby Tucker"
+     },
+     {
+      "name": "E.J. Peaker",
+      "character": "Minnie Fay"
+     },
+     {
+      "name": "Joyce Ames",
+      "character": "Ermengarde"
+     },
+     {
+      "name": "Tommy Tune",
+      "character": "Ambrose Kemper"
+     },
+     {
+      "name": "Judy Knaiz",
+      "character": "Gussie Granger"
+     },
+     {
+      "name": "David Hurst",
+      "character": "Rudolph Reisenweber"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 265,
+   "section": "pulled",
+   "imdbId": "tt0062994",
+   "title": "Funny Girl",
+   "year": 1968,
+   "type": "Movie",
+   "genre": "Biography, Comedy, Drama",
+   "sheetRow": 149,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "William Wyler",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Barbra Streisand filmography",
+   "runtimeMinutes": 151,
+   "imdbRating": "7.4",
+   "imdbVotes": "27926",
+   "fullInfo": {
+    "imdb_id": "tt0062994",
+    "title": "Funny Girl",
+    "year": "1968",
+    "type": "movie",
+    "runtime_minutes": 151,
+    "genres": "Biography,Comedy,Drama",
+    "rating": "7.4",
+    "votes": "27926",
+    "directors": [
+     "William Wyler"
+    ],
+    "writers": [
+     "Isobel Lennart"
+    ],
+    "cast": [
+     {
+      "name": "Barbra Streisand",
+      "character": "Fanny Brice"
+     },
+     {
+      "name": "Omar Sharif",
+      "character": "Nick Arnstein"
+     },
+     {
+      "name": "Kay Medford",
+      "character": "Rose Brice"
+     },
+     {
+      "name": "Anne Francis",
+      "character": "Georgia James"
+     },
+     {
+      "name": "Walter Pidgeon",
+      "character": "Florenz Ziegfeld"
+     },
+     {
+      "name": "Lee Allen",
+      "character": "Eddie Ryan"
+     },
+     {
+      "name": "Mae Questel",
+      "character": "Mrs. Strakosh"
+     },
+     {
+      "name": "Gerald Mohr",
+      "character": "Branca"
+     },
+     {
+      "name": "Frank Faylen",
+      "character": "Keeney"
+     },
+     {
+      "name": "Mittie Lawrence",
+      "character": "Emma"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 266,
+   "section": "pulled",
+   "imdbId": "tt32338814",
+   "title": "Grendel",
+   "year": null,
+   "type": "Movie",
+   "genre": "Action, Fantasy",
+   "sheetRow": 251,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "Robert D. Krzykowski",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Jeff Bridges filmography",
+   "runtimeMinutes": null,
+   "imdbRating": null,
+   "imdbVotes": null,
+   "fullInfo": {
+    "imdb_id": "tt32338814",
+    "title": "Grendel",
+    "year": null,
+    "type": "movie",
+    "runtime_minutes": null,
+    "genres": "Action,Fantasy",
+    "rating": null,
+    "votes": null,
+    "directors": [
+     "Robert D. Krzykowski"
+    ],
+    "writers": [
+     "John Gardner",
+     "Robert D. Krzykowski"
+    ],
+    "cast": [
+     {
+      "name": "Aidan Turner",
+      "character": "Unferth"
+     },
+     {
+      "name": "Jeff Bridges",
+      "character": "Grendel"
+     },
+     {
+      "name": "Dave Bautista",
+      "character": "Beowulf"
+     },
+     {
+      "name": "Bryan Cranston",
+      "character": "King Hrothgar"
+     },
+     {
+      "name": "Sam Elliott",
+      "character": "The Dragon"
+     },
+     {
+      "name": "Thomasin McKenzie",
+      "character": "Queen Wealhtheow"
+     },
+     {
+      "name": "T Bone Burnett",
+      "character": "The Shaper"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 267,
+   "section": "pulled",
+   "imdbId": "tt39305249",
+   "title": "Carnival at the End of Days",
+   "year": null,
+   "type": "Movie",
+   "genre": "Adventure",
+   "sheetRow": 250,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "Terry Gilliam",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Jeff Bridges filmography",
+   "runtimeMinutes": null,
+   "imdbRating": null,
+   "imdbVotes": null,
+   "fullInfo": {
+    "imdb_id": "tt39305249",
+    "title": "Carnival at the End of Days",
+    "year": null,
+    "type": "movie",
+    "runtime_minutes": null,
+    "genres": "Adventure",
+    "rating": null,
+    "votes": null,
+    "directors": [
+     "Terry Gilliam"
+    ],
+    "writers": [
+     "Christopher Brett Bailey",
+     "Terry Gilliam"
+    ],
+    "cast": [
+     {
+      "name": "Jeff Bridges",
+      "character": "God"
+     },
+     {
+      "name": "Asa Butterfield",
+      "character": "Adam"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 268,
+   "section": "pulled",
+   "imdbId": "tt39798014",
+   "title": "Dragoons",
+   "year": null,
+   "type": "Movie",
+   "genre": "Animation, Fantasy",
+   "sheetRow": 148,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "Shea Wageman",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Michael J. Fox filmography",
+   "runtimeMinutes": null,
+   "imdbRating": null,
+   "imdbVotes": null,
+   "fullInfo": {
+    "imdb_id": "tt39798014",
+    "title": "Dragoons",
+    "year": null,
+    "type": "movie",
+    "runtime_minutes": null,
+    "genres": "Animation,Fantasy",
+    "rating": null,
+    "votes": null,
+    "directors": [
+     "Shea Wageman"
+    ],
+    "writers": [],
+    "cast": [
+     {
+      "name": "Michael J. Fox",
+      "character": "Dougie"
+     },
+     {
+      "name": "Julie Tao",
+      "character": "Bea"
+     },
+     {
+      "name": "Steven E. Rudy",
+      "character": "Phil"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 269,
+   "section": "pulled",
+   "imdbId": "tt0951324",
+   "title": "The Emperor's Children",
+   "year": null,
+   "type": "Movie",
+   "genre": "Comedy",
+   "sheetRow": 253,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "Lake Bell",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Jeff Bridges filmography",
+   "runtimeMinutes": null,
+   "imdbRating": null,
+   "imdbVotes": null,
+   "fullInfo": {
+    "imdb_id": "tt0951324",
+    "title": "The Emperor's Children",
+    "year": null,
+    "type": "movie",
+    "runtime_minutes": null,
+    "genres": "Comedy",
+    "rating": null,
+    "votes": null,
+    "directors": [
+     "Lake Bell"
+    ],
+    "writers": [
+     "Noah Baumbach",
+     "Claire Messud"
+    ],
+    "cast": [
+     {
+      "name": "Jeff Bridges",
+      "character": "Murray Thwaite"
+     }
+    ],
+    "pulled_at": "Dec 9, 2026",
+    "source": "IMDb non-commercial datasets (title.basics, title.ratings, title.crew, title.principals, name.basics)"
+   }
+  },
+  {
+   "n": 270,
+   "section": "pulled",
+   "imdbId": "tt5491854",
+   "title": "Shadow Country",
+   "year": null,
+   "type": "Movie",
+   "genre": "Drama, Western",
+   "sheetRow": 252,
+   "hasFullInfo": true,
+   "myRating": "",
+   "director": "",
+   "michaelWatched": "",
+   "michaelRating": "",
+   "familyRatings": {},
+   "watchTogether": false,
+   "service": "",
+   "notes": "Jeff Bridges filmography",
+   "runtimeMinutes": null,
+   "imdbRating": null,
+   "imdbVotes": null,
+   "fullInfo": {
+    "imdb_id": "tt5491854",
+    "title": "Shadow Country",
+    "year": null,
+    "type": "tvMovie",
+    "runtime_minutes": null,
+    "genres": "Drama,Western",
+    "rating": null,
+    "votes": null,
+    "directors": [],
+    "writers": [
+     "Peter Matthiessen"
+    ],
+    "cast": [
+     {
+      "name": "Jeff Bridges",
+      "character": "E. J. Watson"
      }
     ],
     "pulled_at": "Dec 9, 2026",
