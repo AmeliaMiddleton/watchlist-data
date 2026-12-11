@@ -1,6 +1,6 @@
 # Watchlist
 
-The Cloudflare Pages site reads `watchlist-index.json` at startup, renders up to 60 titles per page, and fetches detail groups only when a title is opened. The Roku companion copies a title for official Roku Search; it is not a Roku channel and does not auto-launch streaming apps.
+The Cloudflare Pages site starts from a compact embedded title snapshot, checks `watchlist-index.json` periodically, renders up to 60 titles per page, and fetches detail groups only when a title is opened. The Roku companion copies a title for official Roku Search; it is not a Roku channel and does not auto-launch streaming apps.
 
 ## Refreshing the site
 

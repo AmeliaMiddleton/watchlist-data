@@ -36,3 +36,21 @@ for chunk in range((len(index) + 249) // 250):
     write(destination / f'{chunk}.json', details.get(chunk, {}))
 write(root / 'watchlist-index.json', {'edition': edition, 'sheet': data.get('sheet'), 'snapshot': data.get('snapshot'), 'titles': index})
 print(f'{len(index)} titles; {(root / "watchlist-index.json").stat().st_size:,} index bytes vs {len(source):,} original bytes')
+
+# Update the compact, public startup snapshot embedded in each HTML document.
+def embed(filename, payload):
+    page = root / filename
+    text = page.read_text(encoding='utf-8')
+    safe_json = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    literal = '<script type="application/json" id="initialIndex">' + safe_json + '</script>'
+    text, hits = re.subn(r'<script type="application/json" id="initialIndex">.*?</script>',
+                         lambda match: literal, text, count=1, flags=re.DOTALL)
+    if hits != 1:
+        raise RuntimeError(f'Missing startup snapshot in {filename}')
+    page.write_text(text, encoding='utf-8')
+
+embed('index.html', [edition, data.get('snapshot'), [
+    [t['n'], t['imdbId'], t['title'], t['year'], t['type'], t['genre'], t['sheetRow'],
+     int(bool(t['hasFullInfo'])), int(t['status'] == 'not'), t['chunk']] for t in index
+]])
+embed('roku.html', [[t['title'],t['year'],t['type'],t['imdbId']] for t in index])
