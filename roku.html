@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find on Roku</title>
+<style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;color:#181624;background:#faf8ff;max-width:44rem;margin:auto;padding:1rem}h1{font-size:1.7rem}a{color:#4c2085}input,button{font:inherit;min-height:44px}input{width:100%;border:1px solid #625970;border-radius:.4rem;padding:.5rem}button{border:1px solid #4c2085;border-radius:.4rem;color:#4c2085;background:white;padding:.4rem .8rem;cursor:pointer}li{margin:.65rem 0;padding:.75rem;background:white;border:1px solid #d4cce0;border-radius:.5rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}ul{padding:0;list-style:none}small{display:block;color:#463c51}#selection{background:#efe6fa;padding:.7rem;border-radius:.4rem;overflow-wrap:anywhere}#selection[hidden]{display:none}
+</style>
+</head>
+<body>
+<a href="./">Back to watchlist</a>
+<h1>Find on Roku</h1>
+<p>Pick a title, then paste it into <strong>Search on your Roku</strong> using the Roku phone app as the remote, or say the title into the Roku voice remote. Pick the matching year and a viewing option on the TV.</p>
+<label for="query">Title or IMDb ID</label>
+<input id="query" type="search" autocomplete="off" placeholder="Start typing a title" disabled>
+<p id="status" role="status">Loading titles…</p>
+<p id="selection" role="status" hidden></p>
+<ul id="results"></ul>
+<p><a href="https://support.roku.com/article/discover-more-with-roku-search" target="_blank" rel="noopener">Official Roku Search instructions</a></p>
+<script>
+const query = document.getElementById('query');
+const results = document.getElementById('results');
+const status = document.getElementById('status');
+const selection = document.getElementById('selection');
+let titles = [];
+function show() {
+  const term = query.value.trim().toLowerCase();
+  selection.hidden = true;
+  results.replaceChildren();
+  if (!term) { status.textContent = 'Enter a title or IMDb ID.'; return; }
+  const matches = titles.filter(t => t.search.includes(term))
+    .sort((a,b) => Number(b.title.toLowerCase() === term) - Number(a.title.toLowerCase() === term) || (b.year || 0) - (a.year || 0));
+  status.textContent = matches.length > 20 ? 'Showing 20 matches. Add more of the title to narrow the list.' :
+    matches.length === 0 ? 'No matches in your watchlist.' : matches.length + (matches.length === 1 ? ' match' : ' matches');
+  for (const t of matches.slice(0,20)) {
+    const li = document.createElement('li');
+    const label = document.createElement('span');
+    const heading = document.createElement('strong');
+    heading.textContent = t.title;
+    const meta = document.createElement('small');
+    meta.textContent = [t.year,t.type].filter(Boolean).join(' · ');
+    label.append(heading,meta);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Copy for Roku';
+    button.setAttribute('aria-label', 'Copy ' + t.title + (t.year ? ' (' + t.year + ')' : '') + ' for Roku');
+    button.addEventListener('click', async () => {
+      let copied = false;
+      try { await navigator.clipboard.writeText(t.title); copied = true; } catch {}
+      selection.textContent = (copied ? 'Copied. On your Roku, search for ' : 'On your Roku, search for ') +
+        t.title + (t.year ? ' and pick the ' + t.year + ' version.' : '.');
+      selection.hidden = false;
+    });
+    li.append(label,button);
+    results.append(li);
+  }
+}
+query.addEventListener('input',show);
+fetch('watchlist-index.json').then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(d => {
+  titles = d.titles.map(t => ({...t, search: [t.title,t.year,t.imdbId].join(' ').toLowerCase()}));
+  query.disabled = false;
+  show();
+}).catch(() => { status.textContent = 'Could not load titles. Reload to try again.'; });
+</script>
+</body>
+</html>

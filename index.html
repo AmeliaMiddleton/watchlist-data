@@ -69,6 +69,10 @@ details.more > summary { cursor: pointer; color: var(--blue); font-size: 0.95em;
 .moreinfo .plot { margin: 6px 0; }
 .moreinfo a { color: var(--blue); display:inline-block; padding: 6px 0; min-height: 36px; }
 li.hidden, details.year.hidden, details.genre.hidden { display: none; }
+#paging { margin: 16px 0; }
+#watchFilter { min-height: 44px; font: inherit; }
+.import-history { margin: 10px 0; }
+.import-history summary { cursor: pointer; color: var(--blue); padding: 9px 0; }
 footer { margin-top: 36px; color: var(--muted); font-size: .9em; border-top: 1px solid var(--line); padding-top: 12px; }
 @media (max-width: 560px) {
   .choices { margin-left: 2.2em; }
@@ -79,9 +83,23 @@ footer { margin-top: 36px; color: var(--muted); font-size: .9em; border-top: 1px
 </head>
 <body>
 <h1>Amelia &amp; Michael&rsquo;s Watchlist</h1>
-<p class="lede">These are the titles from the <strong>Merged</strong> tab of &ldquo;<span id="sheetName">Amelia and Michael&rsquo;s Watchlist</span>&rdquo; where your &ldquo;Amelia watched&rdquo; answer was still blank, plus the ones you already marked Haven&rsquo;t watched with their full IMDb info pulled. Snapshot taken <strong id="snapVal">&hellip;</strong> (<span id="totalVal">&hellip;</span> titles on this page).</p>
-<p class="lede">Tap <strong>More info</strong> on a title to see its director, runtime, IMDb rating, and notes. Pick <strong>Watched</strong> and a rating dropdown appears; pick <strong>Haven&rsquo;t watched</strong> and Tim will pull that title&rsquo;s full IMDb info when you send the JSON back. Nothing counts until you tap the <strong>Update</strong> button on that title &mdash; a stray tap can&rsquo;t change anything by accident. When you&rsquo;re done, tap <strong>Export JSON</strong> (or <strong>Copy JSON</strong>) and send it back to Tim.</p>
-
+<p><a href="roku.html">Find a title on Roku</a></p>
+<p class="lede">Browse the titles on this watchlist. Open <strong>More info</strong> for IMDb details. Choose a status and tap <strong>Update</strong> before you export your answers.</p>
+<p class="lede">Snapshot: <strong id="snapVal">&hellip;</strong> (<span id="totalVal">&hellip;</span> titles).</p>
+<div class="searchrow">
+  <label for="watchFilter">Viewing status:</label>
+  <select id="watchFilter" disabled>
+    <option value="all">All</option><option value="seen">Seen</option>
+    <option value="not">Not seen</option><option value="unknown">Unknown</option>
+  </select>
+</div>
+<details class="import-history">
+  <summary>Load my private viewing history</summary>
+  <p>Select both the private viewing-history JSON and the title catalog JSON if you want to include previously seen titles missing from the public list. Files stay in this browser tab and are not uploaded. Only Amelia's watch status is used.</p>
+  <label for="historyInput">Watchlist JSON files</label>
+  <input id="historyInput" type="file" accept=".json,application/json" multiple disabled>
+  <p id="historyStatus" role="status"></p>
+</details>
 <div class="refreshbar" id="refreshBar" role="status">
   <span class="dot" aria-hidden="true"></span>
   <span id="refreshText"><strong>Auto-refresh is on.</strong> This page reloads itself every minute to pick up new info &mdash; next refresh in <strong id="countdown">60</strong>s.</span>
@@ -101,31 +119,26 @@ footer { margin-top: 36px; color: var(--muted); font-size: .9em; border-top: 1px
 <div class="searchrow">
   <label for="search">Find a title:</label>
   <input type="search" id="search" placeholder="Type part of a title or an IMDb number&hellip;" autocomplete="off" disabled>
-  <span id="searchCount"></span>
+  <span id="searchCount" role="status"></span>
 </div>
 
-<div id="content">
+<div id="content" tabindex="-1">
   <div class="loadbox" id="loadBox" role="status">Loading your watchlist&hellip;</div>
 </div>
 
-<footer>IMDb info comes from the IMDb non-commercial datasets. This page carries a saved copy of your titles built in, so they always show even if the data file can&rsquo;t be reached; it also checks the watchlist data file for the newest version, and the every-minute refresh picks new info up on its own &mdash; no new link and nothing to re-approve &mdash; as long as you haven&rsquo;t started answering.</footer>
-
+<nav id="paging" aria-label="Title pages" hidden>
+  <button id="pagePrev" type="button">Previous titles</button>
+  <span id="pageLabel"></span>
+  <button id="pageNext" type="button">Next titles</button>
+</nav>
+<footer>IMDb info comes from the IMDb non-commercial datasets. Details load when opened. Your answers and imported history stay in this tab unless you export your answers.</footer>
 <script>
-var BUNDLED_DATA = {"generated_at": "2026-12-10T00:54:05.981916", "snapshot": "Dec 10, 2026 at 6:02 AM CST", "sheet": "Amelia and Michael's Watchlist", "counts": {"total": 0, "undecided": 0, "pulled": 0, "with_full_info": 0}, "titles": []};
-</script>
-<script>
-var DATA_URL = 'watchlist.json';
-var DATA = [];
-var TOTAL = 0;
-var confirmed = {};
-var touched = false;
-var secondsLeft = 60;
-var loaded = false;
-var usingBundled = false;
-var remoteLoaded = false;
-var fetching = false;
-var lastError = '';
-var lastAttempt = null;
+var DATA_URL = 'watchlist-index.json';
+var DATA = [], baseTitles = [], TOTAL = 0, edition = null;
+var confirmed = Object.create(null), drafts = Object.create(null);
+var imports = new Map(), catalog = new Map(), chunkCache = new Map();
+var currentPage = 0, PAGE_SIZE = 60, touched = false;
+var secondsLeft = 60, loaded = false, fetching = false, lastError = '', lastAttempt = null;
 var RATE_OPTS = ['Love it', 'Like it', "It's okay", "Didn't like it", 'Hate it'];
 
 function esc(s) {
@@ -201,33 +214,28 @@ function infoLines(t) {
   return lines.join('');
 }
 
-function titleLi(t, infoOpen) {
+function titleLi(t) {
   var n = t.n;
+  var draft = drafts[n] || {};
+  var saved = confirmed[n];
   var h = '';
-  h += '<li data-search="' + esc((t.title + ' ' + (t.imdbId || '')).toLowerCase()) + '">';
+  h += '<li data-title="' + esc(n) + '"' + (saved ? ' class="confirmed"' : '') + '>';
   h += '<span class="num">' + n + '.</span>';
   h += '<span class="title">' + esc(t.title) + '</span>';
   h += '<span class="meta">' + esc(t.year == null ? '' : t.year) + ' &middot; ' + esc(t.type) + ' &middot; ' + esc(t.genre) + '</span>';
   h += '<span class="imdb">' + esc(t.imdbId) + '</span>';
-  h += '<span class="choices"><label><input type="radio" name="q' + n + '" value="watched" data-n="' + n + '"> Watched</label>' +
-       '<label><input type="radio" name="q' + n + '" value="not" data-n="' + n + '"> Haven\'t watched</label></span>';
+  h += '<span class="imdb" data-status>Status: ' + ({seen:'Seen',not:'Not seen',unknown:'Unknown'})[watchStatus(t)] + '</span>';
+  h += '<span class="choices"><label><input type="radio" name="q' + n + '" value="watched" data-n="' + n + '"' + (draft.choice === 'watched' ? ' checked' : '') + '> Watched</label>' +
+       '<label><input type="radio" name="q' + n + '" value="not" data-n="' + n + '"' + (draft.choice === 'not' ? ' checked' : '') + '> Haven&rsquo;t watched</label></span>';
   h += '<div class="addnote"><label for="note' + n + '">Add a note:</label>' +
-       '<input type="text" id="note' + n + '" data-note="' + n + '" placeholder="Type a note to add to this title&hellip;"></div>';
-  if (t.fullInfo) {
-    var pulledAt = t.fullInfo.pulled_at || '';
-    h += '<div class="fulltag">Full IMDb info pulled' + (pulledAt ? ' ' + esc(pulledAt) : '') + '</div>';
-  }
+       '<input type="text" id="note' + n + '" data-note="' + n + '" value="' + esc(draft.note) + '" placeholder="Type a note&hellip;"></div>';
   var opts = '<option value="">Choose a rating&hellip;</option>' + RATE_OPTS.map(function(o) {
-    return '<option value="' + esc(o) + '"' + (o === t.myRating ? ' selected' : '') + '>' + esc(o) + '</option>';
+    return '<option value="' + esc(o) + '"' + (o === draft.rating ? ' selected' : '') + '>' + esc(o) + '</option>';
   }).join('');
-  h += '<div class="rate" id="rate' + n + '" hidden><label for="rating' + n + '">Rate it:</label>' +
+  h += '<div class="rate" id="rate' + n + '"' + (draft.choice === 'watched' ? '' : ' hidden') + '><label for="rating' + n + '">Rate it:</label>' +
        '<select id="rating' + n + '" data-rating="' + n + '">' + opts + '</select></div>';
-  h += '<div class="updaterow"><button type="button" class="update" data-update="' + n + '" disabled>Update</button></div>';
-  if (infoOpen) {
-    h += '<div class="moreinfo">' + infoLines(t) + '</div></li>';
-  } else {
-    h += '<details class="more"><summary>More info</summary><div class="moreinfo">' + infoLines(t) + '</div></details></li>';
-  }
+  h += '<div class="updaterow"><button type="button" class="update" data-update="' + n + '"' + (!draft.choice || saved ? ' disabled' : '') + '>' + (saved ? 'Updated &#10003;' : 'Update') + '</button></div>';
+  h += '<details class="more"><summary>More info</summary><div class="moreinfo" role="status"></div></details></li>';
   return h;
 }
 
@@ -254,15 +262,15 @@ function groupTitles(items) {
   return years;
 }
 
-function groupsHTML(items, infoOpen) {
+function groupsHTML(items, expanded) {
   var h = '';
   groupTitles(items).forEach(function(y) {
     var totalY = 0;
     y.genres.forEach(function(g) { totalY += g.titles.length; });
-    h += '<details class="year"><summary>' + esc(y.label) + ' &mdash; ' + totalY + ' title' + (totalY !== 1 ? 's' : '') + '</summary>';
+    h += '<details class="year"' + (expanded ? ' open' : '') + '><summary>' + esc(y.label) + ' &mdash; ' + totalY + ' title' + (totalY !== 1 ? 's' : '') + '</summary>';
     y.genres.forEach(function(g) {
-      h += '<details class="genre"><summary>' + esc(g.label) + ' &mdash; ' + g.titles.length + '</summary><ol class="titles">';
-      g.titles.forEach(function(t) { h += titleLi(t, infoOpen); });
+      h += '<details class="genre"' + (expanded ? ' open' : '') + '><summary>' + esc(g.label) + ' &mdash; ' + g.titles.length + '</summary><ol class="titles">';
+      g.titles.forEach(function(t) { h += titleLi(t); });
       h += '</ol></details>';
     });
     h += '</details>';
@@ -280,103 +288,166 @@ function setPaused() {
   bar.classList.add('paused');
   document.getElementById('refreshText').innerHTML = '<strong>Auto-refresh is paused.</strong> You&rsquo;ve started answering, so this page won&rsquo;t reload and lose your work. Export the JSON when you&rsquo;re done.';
 }
-function markDirty(n) {
-  var btn = document.querySelector('button[data-update="' + n + '"]');
-  if (!btn) return;
-  var li = btn.closest('li');
-  delete confirmed[String(n)];
-  btn.disabled = false;
-  btn.textContent = 'Update';
-  btn.classList.remove('done');
-  if (li) li.classList.remove('confirmed');
+function watchStatus(t) {
+  var answer = confirmed[t.n];
+  if (answer) return answer.watched ? 'seen' : 'not';
+  var saved = imports.get(t.imdbId);
+  if (saved === true) return 'seen';
+  if (saved === false) return 'not';
+  return t.status === 'not' ? 'not' : 'unknown';
+}
+function mergedTitles() {
+  var existing = new Set(baseTitles.map(function(t) { return t.imdbId; }));
+  var extras = [];
+  imports.forEach(function(status, id) {
+    var t = catalog.get(id);
+    if (t && !existing.has(id)) extras.push({
+      n: 'local-' + id, imdbId: id, title: t.title, year: t.year, genre: t.genre, type: t.type
+    });
+  });
+  return baseTitles.concat(extras);
+}
+function applyFilters(reset) {
+  if (!loaded) return;
+  if (reset) currentPage = 0;
+  var q = document.getElementById('search').value.trim().toLowerCase();
+  var filter = document.getElementById('watchFilter').value;
+  var matched = DATA.filter(function(t) {
+    return (filter === 'all' || watchStatus(t) === filter) &&
+      (!q || [t.title, t.imdbId, t.year, t.genre, t.type].join(' ').toLowerCase().indexOf(q) !== -1);
+  }).sort(function(a,b) { return (b.year || 0) - (a.year || 0) || firstGenre(a.genre).localeCompare(firstGenre(b.genre)); });
+  var pages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
+  currentPage = Math.min(currentPage, pages - 1);
+  var start = currentPage * PAGE_SIZE;
+  var showing = matched.slice(start, start + PAGE_SIZE);
+  document.getElementById('content').innerHTML = showing.length ?
+    groupsHTML(showing, !!q || filter !== 'all') : '<p class="loadbox">No titles match these filters.</p>';
+  document.getElementById('searchCount').textContent = matched.length ?
+    'Showing ' + (start + 1) + '–' + (start + showing.length) + ' of ' + matched.length.toLocaleString() + ' matching titles' : '0 matching titles';
+  document.getElementById('paging').hidden = pages < 2;
+  document.getElementById('pageLabel').textContent = ' Page ' + (currentPage + 1) + ' of ' + pages + ' ';
+  document.getElementById('pagePrev').disabled = currentPage === 0;
+  document.getElementById('pageNext').disabled = currentPage >= pages - 1;
+  wireTitles(new Map(showing.map(function(t) { return [String(t.n), t]; })));
   updateProgress();
 }
-
-function wireTitles() {
-  document.querySelectorAll('input[type=radio][data-n]').forEach(function(r) {
-    r.addEventListener('change', function() {
-      touched = true; setPaused();
-      var n = r.dataset.n;
-      var rateRow = document.getElementById('rate' + n);
-      if (rateRow) rateRow.hidden = (r.value !== 'watched');
-      markDirty(n);
-    });
-  });
-  document.querySelectorAll('select[data-rating]').forEach(function(s) {
-    s.addEventListener('change', function() { touched = true; setPaused(); markDirty(s.dataset.rating); });
-  });
-  document.querySelectorAll('input[data-note]').forEach(function(el) {
-    el.addEventListener('input', function() { touched = true; setPaused(); });
-  });
-  document.querySelectorAll('button[data-update]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var n = btn.dataset.update;
-      var checked = document.querySelector('input[type=radio][data-n="' + n + '"]:checked');
-      if (!checked) { return; }
-      var ratingEl = document.querySelector('select[data-rating="' + n + '"]');
-      confirmed[String(n)] = {
-        watched: (checked.value === 'watched'),
-        rating: (checked.value === 'watched' && ratingEl) ? ratingEl.value : ''
-      };
-      btn.disabled = true;
-      btn.textContent = 'Updated \u2713';
-      btn.classList.add('done');
+function wireTitles(visible) {
+  var content = document.getElementById('content');
+  content.onchange = function(e) {
+    var el = e.target;
+    var n = el.dataset.n || el.dataset.rating;
+    if (!n) return;
+    var draft = drafts[n] || (drafts[n] = {});
+    if (el.dataset.n) draft.choice = el.value;
+    else draft.rating = el.value;
+    touched = true; setPaused();
+    var rate = document.getElementById('rate' + n);
+    rate.hidden = draft.choice !== 'watched';
+    // Keep a prior confirmed answer until the user explicitly taps Update again.
+    var btn = content.querySelector('button[data-update="' + n + '"]');
+    btn.disabled = !draft.choice;
+    btn.textContent = 'Update';
+  };
+  content.oninput = function(e) {
+    var n = e.target.dataset.note;
+    if (!n) return;
+    (drafts[n] || (drafts[n] = {})).note = e.target.value;
+    touched = true; setPaused();
+  };
+  content.onclick = function(e) {
+    var btn = e.target.closest('button[data-update]');
+    if (!btn) return;
+    var n = btn.dataset.update, draft = drafts[n];
+    if (!draft || !draft.choice) return;
+    confirmed[n] = { watched: draft.choice === 'watched', rating: draft.choice === 'watched' ? draft.rating || '' : '' };
+    var filter = document.getElementById('watchFilter');
+    if (filter.value !== 'all' && watchStatus(visible.get(n)) !== filter.value) {
+      applyFilters(false);
+      filter.focus();
+    } else {
+      btn.disabled = true; btn.textContent = 'Updated ✓';
       btn.closest('li').classList.add('confirmed');
+      btn.closest('li').querySelector('[data-status]').textContent = 'Status: ' + (confirmed[n].watched ? 'Seen' : 'Not seen');
       updateProgress();
-    });
+    }
+  };
+  content.querySelectorAll('details.more').forEach(function(el) {
+    var t = visible.get(el.closest('li').dataset.title);
+    el.addEventListener('toggle', function() { if (el.open) openInfo(el, t); });
   });
 }
-
-function applySearch() {
-  var searchEl = document.getElementById('search');
-  var searchCount = document.getElementById('searchCount');
-  var q = searchEl.value.trim().toLowerCase();
-  var shown = 0;
-  document.querySelectorAll('ol.titles li').forEach(function(li) {
-    var hit = !q || (li.getAttribute('data-search') || '').indexOf(q) !== -1 || li.textContent.toLowerCase().indexOf(q) !== -1;
-    li.classList.toggle('hidden', !hit);
-    if (hit) shown++;
+function openInfo(el, t) {
+  if (el.dataset.ready || el.dataset.loading) return;
+  var box = el.querySelector('.moreinfo');
+  if (t.chunk == null) { box.innerHTML = infoLines(t); el.dataset.ready = 'yes'; return; }
+  box.textContent = 'Loading IMDb details…';
+  el.dataset.loading = 'yes';
+  var key = edition + ':' + t.chunk;
+  if (!chunkCache.has(key)) chunkCache.set(key,
+    fetch('watchlist-details/' + t.chunk + '.json?v=' + encodeURIComponent(edition))
+      .then(function(r) { if (!r.ok) throw new Error('Details unavailable'); return r.json(); })
+      .catch(function(err) { chunkCache.delete(key); throw err; })
+  );
+  chunkCache.get(key).then(function(detail) {
+    box.innerHTML = infoLines(Object.assign({}, t, detail[t.n]));
+    el.dataset.ready = 'yes';
+    delete el.dataset.loading;
+  }).catch(function() {
+    delete el.dataset.loading;
+    box.textContent = 'Could not load the details. Close and reopen More info to try again.';
   });
-  document.querySelectorAll('details.genre').forEach(function(g) {
-    var any = !!g.querySelector('li:not(.hidden)');
-    g.classList.toggle('hidden', !!q && !any);
-    if (q && any) g.open = true;
-  });
-  document.querySelectorAll('details.year').forEach(function(y) {
-    var any = !!y.querySelector('li:not(.hidden)');
-    y.classList.toggle('hidden', !!q && !any);
-    if (q && any) y.open = true;
-  });
-  searchCount.textContent = q ? (shown + ' of ' + TOTAL + ' shown') : '';
 }
-
 function render(d) {
-  DATA = d.titles || [];
+  baseTitles = d.titles;
+  edition = d.edition;
+  chunkCache.clear();
+  DATA = mergedTitles();
   TOTAL = DATA.length;
-  if (d.sheet) document.getElementById('sheetName').textContent = d.sheet;
-  if (d.snapshot) document.getElementById('snapVal').textContent = d.snapshot;
-  document.getElementById('totalVal').textContent = String(TOTAL);
-  var undecided = DATA.filter(function(t) { return t.section !== 'pulled'; });
-  var pulled = DATA.filter(function(t) { return t.section === 'pulled'; });
-  var h = '';
-  if (undecided.length) {
-    h += '<h2>Still to decide &mdash; ' + undecided.length + ' title' + (undecided.length !== 1 ? 's' : '') + '</h2>';
-    h += '<p class="lede">You haven&rsquo;t said yet whether you&rsquo;ve watched these.</p>';
-    h += groupsHTML(undecided, false);
-  }
-  if (pulled.length) {
-    h += '<h2>Haven&rsquo;t watched yet &mdash; full IMDb info pulled</h2>';
-    h += '<p class="lede">These <strong>' + pulled.length + ' titles</strong> are the ones you marked <strong>Haven&rsquo;t watched</strong>. Everything from each title&rsquo;s IMDb info file is shown right on the title &mdash; year, type, genres, directors, writers, cast, runtime, and rating. You can still change your mind: pick <strong>Watched</strong>, choose a rating, and tap <strong>Update</strong>.</p>';
-    h += groupsHTML(pulled, true);
-  }
-  document.getElementById('content').innerHTML = h;
-  ['exportBtn', 'copyBtn', 'expandBtn', 'collapseBtn', 'search'].forEach(function(id) {
+  document.getElementById('snapVal').textContent = d.snapshot || 'Not available';
+  document.getElementById('totalVal').textContent = TOTAL.toLocaleString();
+  ['exportBtn', 'copyBtn', 'expandBtn', 'collapseBtn', 'search', 'watchFilter', 'historyInput'].forEach(function(id) {
     document.getElementById(id).disabled = false;
   });
-  wireTitles();
-  updateProgress();
-  if (document.getElementById('search').value.trim()) applySearch();
+  applyFilters(false);
 }
+document.getElementById('historyInput').addEventListener('change', async function(e) {
+  var status = document.getElementById('historyStatus');
+  var input = e.target;
+  try {
+    var files = Array.from(input.files);
+    var values = await Promise.all(files.map(async function(file) { return JSON.parse(await file.text()); }));
+    if (!values.length || values.some(function(d) {
+      return !d || !(Array.isArray(d.viewingHistory) || Array.isArray(d.titles));
+    })) throw new Error('Unrecognized watchlist JSON');
+    var nextImports = new Map(imports), nextCatalog = new Map(catalog);
+    values.forEach(function(d) {
+      if (Array.isArray(d.viewingHistory)) {
+        nextImports.clear();
+        d.viewingHistory.forEach(function(row) {
+          if (row && row.viewerId === 'amelia' && /^tt\d+$/.test(row.titleId) && typeof row.watched === 'boolean') nextImports.set(row.titleId, row.watched);
+        });
+      }
+      if (Array.isArray(d.titles)) {
+        nextCatalog.clear();
+        d.titles.forEach(function(t) {
+          if (t && /^tt\d+$/.test(t.imdbId) && typeof t.title === 'string') nextCatalog.set(t.imdbId, t);
+        });
+      }
+    });
+    imports = nextImports; catalog = nextCatalog;
+    DATA = mergedTitles(); TOTAL = DATA.length;
+    document.getElementById('totalVal').textContent = TOTAL.toLocaleString();
+    applyFilters(true);
+    var included = new Set(DATA.map(function(t) { return t.imdbId; }));
+    var count = Array.from(imports.keys()).filter(function(k) { return included.has(k); }).length;
+    status.textContent = count + ' viewing statuses matched on this device.' +
+      (count < imports.size ? ' Add the title catalog JSON to include the remaining titles.' : !imports.size ? ' Select the private viewing-history JSON to add past statuses.' : '');
+  } catch (err) {
+    status.textContent = 'Could not read the selected watchlist files. Previous choices were kept.';
+  } finally {
+    input.value = '';
+  }
+});
 
 function fmtTime(d) {
   return d ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : '';
@@ -388,7 +459,7 @@ function hideSyncBar() {
 
 function showSyncBar() {
   var bar = document.getElementById('syncBar');
-  bar.innerHTML = '<strong>You&rsquo;re seeing the copy of your list saved in this page.</strong> ' +
+  bar.innerHTML = '<strong>You&rsquo;re seeing the last successfully loaded list.</strong> ' +
     'The newest data file didn&rsquo;t come through' +
     (lastAttempt ? ' &mdash; last try at ' + esc(fmtTime(lastAttempt)) : '') +
     (lastError ? ' (' + esc(lastError) + ')' : '') +
@@ -426,12 +497,11 @@ function loadData(opts) {
   if (fetching) { if (opts.onFail) opts.onFail(new Error('Already checking')); return; }
   fetching = true;
   lastAttempt = new Date();
-  fetch(DATA_URL + '?v=' + Date.now(), { cache: 'no-store' })
+  fetch(DATA_URL, { cache: 'no-cache' })
     .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d) {
       fetching = false;
       if (!d || !Array.isArray(d.titles)) throw new Error('Bad data');
-      remoteLoaded = true;
       loaded = true;
       lastError = '';
       secondsLeft = 60;
@@ -440,8 +510,7 @@ function loadData(opts) {
       hideSyncBar();
       // Swap in the newest data only while nothing has been answered yet;
       // re-rendering after that would wipe work that isn't exported.
-      if (!touched && Object.keys(confirmed).length === 0) {
-        usingBundled = false;
+      if (!touched && !Object.keys(confirmed).length && edition !== d.edition) {
         render(d);
       }
       if (opts.onSuccess) opts.onSuccess(d);
@@ -452,16 +521,16 @@ function loadData(opts) {
       secondsLeft = 60;
       if (opts.onFail) { opts.onFail(err); return; }
       if (!loaded) { showError(); }
-      else if (usingBundled) { showSyncBar(); }
+      else { showSyncBar(); }
     });
 }
 
 function buildExport() {
   return DATA.map(function(d) {
-    var noteEl = document.querySelector('input[data-note="' + d.n + '"]');
+    var draft = drafts[d.n] || {};
     var c = confirmed[String(d.n)];
     return {
-      number: d.n,
+      number: typeof d.n === 'number' ? d.n : null,
       imdbId: d.imdbId || null,
       title: d.title,
       year: d.year,
@@ -470,7 +539,7 @@ function buildExport() {
       sheetRow: d.sheetRow,
       watched: c ? c.watched : null,
       rating: c ? c.rating : '',
-      addNote: noteEl ? noteEl.value.trim() : '',
+      addNote: (draft.note || '').trim(),
       hasFullInfo: d.hasFullInfo
     };
   });
@@ -506,12 +575,20 @@ function fallbackCopy(text) {
   ta.remove();
 }
 document.getElementById('expandBtn').addEventListener('click', function() {
-  document.querySelectorAll('details.year, details.genre, details.more').forEach(function(d){ d.open = true; });
+  document.querySelectorAll('details.year, details.genre').forEach(function(d){ d.open = true; });
 });
 document.getElementById('collapseBtn').addEventListener('click', function() {
   document.querySelectorAll('details.year, details.genre, details.more').forEach(function(d){ d.open = false; });
 });
-document.getElementById('search').addEventListener('input', applySearch);
+document.getElementById('search').addEventListener('input', function() { applyFilters(true); });
+document.getElementById('watchFilter').addEventListener('change', function() { applyFilters(true); });
+function turnPage(delta) {
+  currentPage += delta;
+  applyFilters(false);
+  document.getElementById('content').focus();
+}
+document.getElementById('pagePrev').addEventListener('click', function() { turnPage(-1); });
+document.getElementById('pageNext').addEventListener('click', function() { turnPage(1); });
 
 // Refresh every minute, but only while nothing has been touched:
 // re-fetching would wipe confirmed answers not yet exported, and any
@@ -532,15 +609,6 @@ setInterval(function() {
   if (cd) cd.textContent = String(secondsLeft);
 }, 1000);
 
-// Show the copy of the data saved in this page right away, so the titles
-// are always there even when the data file can't be reached. Then check
-// GitHub for the newest version in the background; loadData swaps it in
-// only if it actually loads.
-if (typeof BUNDLED_DATA !== 'undefined' && BUNDLED_DATA && Array.isArray(BUNDLED_DATA.titles)) {
-  usingBundled = true;
-  loaded = true;
-  render(BUNDLED_DATA);
-}
 loadData();
 </script>
 </body>
